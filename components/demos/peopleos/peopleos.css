@@ -376,11 +376,48 @@ button.pos-row:hover { background: rgba(30, 41, 59, 0.6); }
 /* Sidebar shell — app asli: kolom setinggi layar dgn nav scroll mandiri
    (AppShell h-screen + MainNav overflow-y-auto). Di portfolio halaman ikut
    scroll (navbar fixed h-16 / sm:h-20), jadi padanannya sticky. */
-.pos-shell { display: grid; gap: 20px; }
-@media (min-width: 1024px) { .pos-shell { grid-template-columns: 232px minmax(0, 1fr); } }
-.pos-side { border: 1px solid var(--pos-line); border-radius: 12px; background: var(--pos-card); padding: 12px; align-self: start; }
+.pos-shell { display: grid; gap: 16px; }
+@media (min-width: 1024px) { .pos-shell { grid-template-columns: 232px minmax(0, 1fr); gap: 20px; } }
+.pos-mobile-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px;
+  border: 1px solid var(--pos-line);
+  border-radius: 12px;
+  background: var(--pos-card);
+  scrollbar-width: none;
+}
+.pos-mobile-brand { display: inline-flex; align-items: center; flex: none; padding-right: 4px; }
+.pos-mobile-brand .mark {
+  width: 28px; height: 28px; border-radius: 7px; background: #6366f1; color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800;
+}
+.pos-mobile-tab {
+  flex: none;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pos-mute);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.pos-mobile-tab.on {
+  background: rgba(99, 102, 241, 0.16);
+  border-color: rgba(99, 102, 241, 0.35);
+  color: #c7d2fe;
+  font-weight: 600;
+}
+.pos-side { display: none; border: 1px solid var(--pos-line); border-radius: 12px; background: var(--pos-card); padding: 12px; align-self: start; }
 @media (min-width: 1024px) {
+  .pos-mobile-nav { display: none; }
   .pos-side {
+    display: block;
     position: sticky;
     top: 96px;
     max-height: calc(100vh - 96px - 16px);

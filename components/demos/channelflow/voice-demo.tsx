@@ -27,6 +27,8 @@ export type VoiceStage = "token" | "mic" | "session";
 
 export type VoiceEngineEvents = {
   onLine: (line: Omit<VoiceLine, "id" | "at">) => void;
+  /** Real-time streaming partial transcript for the active turn; null clears it. */
+  onPartialLine?: (line: { who: "you" | "agent"; text: string } | null) => void;
   onLevel: (level: number) => void; // 0..1 agent audio level for the waveform
   onMicLevel: (level: number) => void; // 0..1 caller mic level for the waveform
   /** The session is ready: mic streaming (live) or script running (preview). */
@@ -217,6 +219,7 @@ export function VoiceDemo() {
   const [lang, setLang] = useState<Lang>("en");
   const [muted, setMuted] = useState(false);
   const [lines, setLines] = useState<VoiceLine[]>([]);
+  const [partialLine, setPartialLine] = useState<{ who: "you" | "agent"; text: string } | null>(null);
   const [level, setLevel] = useState(0);
   const [micLevel, setMicLevel] = useState(0);
   const [seconds, setSeconds] = useState(0);
@@ -243,7 +246,7 @@ export function VoiceDemo() {
   useEffect(() => {
     const el = transcriptRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [lines, state]);
+  }, [lines, partialLine, state]);
 
   // dispose engine on unmount
   useEffect(
@@ -278,6 +281,7 @@ export function VoiceDemo() {
     (preview: boolean) => {
       setError("");
       setLines([]);
+      setPartialLine(null);
       setSeconds(0);
       setLevel(0);
       setMicLevel(0);
@@ -288,6 +292,7 @@ export function VoiceDemo() {
       setState("connecting");
       const events: VoiceEngineEvents = {
         onLine: pushLine,
+        onPartialLine: setPartialLine,
         onLevel: setLevel,
         onMicLevel: setMicLevel,
         onStage: setStage,
@@ -298,11 +303,13 @@ export function VoiceDemo() {
         },
         onEnded: (s) => {
           clearWatchdog();
+          setPartialLine(null);
           setSummary(s);
           setState("ended");
         },
         onError: (message) => {
           clearWatchdog();
+          setPartialLine(null);
           setError(message);
           setState("error");
         },
@@ -346,6 +353,7 @@ export function VoiceDemo() {
     engineRef.current = null;
     setState("idle");
     setLines([]);
+    setPartialLine(null);
     setSeconds(0);
     setLevel(0);
     setMicLevel(0);
@@ -524,7 +532,7 @@ export function VoiceDemo() {
             )}
           </div>
           <div className="bk-voice-lines" ref={transcriptRef} aria-live="polite">
-            {lines.length === 0 && (
+            {lines.length === 0 && !partialLine && (
               <div className="bk-voice-empty">
                 <Mic className="bk-voice-empty-icon" aria-hidden="true" />
                 <p>
@@ -533,7 +541,9 @@ export function VoiceDemo() {
                     : "Your conversation will appear here once the call starts."}
                 </p>
                 {state !== "live" && state !== "connecting" && (
-                  <p className="bk-voice-empty-tip">Try asking about Rizky&apos;s experience.</p>
+                  <p className="bk-voice-empty-tip">
+                    Try asking about opening hours, services, or booking policies.
+                  </p>
                 )}
               </div>
             )}
@@ -544,6 +554,13 @@ export function VoiceDemo() {
                 <span className="bk-voice-at">{line.at}</span>
               </div>
             ))}
+            {partialLine && partialLine.text && (
+              <div className={`bk-voice-line bk-voice-line--${partialLine.who} opacity-85`}>
+                <span className="bk-voice-who">{partialLine.who === "agent" ? "Agent" : "You"}</span>
+                <p className="bk-voice-text">{partialLine.text}</p>
+                <span className="bk-voice-at">Live…</span>
+              </div>
+            )}
           </div>
         </section>
       </div>

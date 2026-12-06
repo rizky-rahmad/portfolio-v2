@@ -5,6 +5,12 @@ import { NextResponse } from "next/server";
 
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
+import {
+  buildVoiceInstruction,
+  VOICE_LANGUAGE_CODE,
+  VOICE_VAD_CONFIG,
+  type VoiceLang,
+} from "@/content/demos/voice-knowledge";
 
 /**
  * Mints a single-use Gemini Live ephemeral token for one visitor call.
@@ -23,12 +29,7 @@ const VOICE = "Puck";
 const TOKEN_URL = "https://generativelanguage.googleapis.com/v1beta/auth_tokens";
 const FETCH_TIMEOUT_MS = 10_000;
 
-const INSTRUCTIONS = {
-  en: "You are a friendly voice assistant on Rahmad Rizki's portfolio demo. Speak English. Keep replies short and conversational — one or two sentences, spoken style, no lists, no URLs, no markdown. You are a preview of the Channelflow voice agent and can chat about anything. Never claim to complete real bookings or take real actions; this demo has no backend.",
-  id: "You are a friendly voice assistant on Rahmad Rizki's portfolio demo. Reply entirely in Indonesian. Keep replies short and conversational — one or two sentences, spoken style, no lists, no URLs, no markdown. You are a preview of the Channelflow voice agent and can chat about anything. Never claim to complete real bookings or take real actions; this demo has no backend.",
-} as const;
-
-type Lang = keyof typeof INSTRUCTIONS;
+type Lang = VoiceLang;
 
 const redis = new Redis({
   url: process.env.UPSTASH_REDIS_REST_URL || "",
@@ -91,8 +92,13 @@ export async function POST(request: Request) {
           responseModalities: ["AUDIO"],
           speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } },
         },
-        systemInstruction: { parts: [{ text: INSTRUCTIONS[lang] }] },
-        inputAudioTranscription: {},
+        realtimeInputConfig: {
+          automaticActivityDetection: VOICE_VAD_CONFIG,
+        },
+        systemInstruction: { parts: [{ text: buildVoiceInstruction(lang) }] },
+        inputAudioTranscription: {
+          languageCodes: [VOICE_LANGUAGE_CODE[lang]],
+        },
         outputAudioTranscription: {},
       },
     };

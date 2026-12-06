@@ -2,7 +2,7 @@
 
 import { m } from "framer-motion"
 import Image from "next/image"
-import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react"
+import { Download, Github, Linkedin, Mail, MessageCircleQuestion } from "lucide-react"
 
 // Deterministic positions so SSR and client markup match (no hydration mismatch),
 // animated purely via CSS on the compositor thread.
@@ -13,15 +13,12 @@ const PARTICLES = Array.from({ length: 12 }, (_, i) => ({
 }))
 
 export function Hero() {
-  const handleScrollToAbout = () => {
-    const element = document.getElementById("about")
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
-    }
+  const handleOpenChatbot = () => {
+    window.dispatchEvent(new CustomEvent("open-rizky-chatbot"))
   }
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-24 pb-20 sm:pt-28 sm:pb-24">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -39,7 +36,7 @@ export function Hero() {
       </div>
 
       {/* Animated grid pattern */}
-      <div className="absolute inset-0 z-0 opacity-20">
+      <div className="absolute inset-0 z-0 opacity-20" aria-hidden="true">
         <div
           className="absolute inset-0"
           style={{
@@ -47,7 +44,7 @@ export function Hero() {
               linear-gradient(rgba(100, 200, 200, 0.1) 1px, transparent 1px),
               linear-gradient(90deg, rgba(100, 200, 200, 0.1) 1px, transparent 1px)
             `,
-            backgroundSize: '50px 50px'
+            backgroundSize: "50px 50px",
           }}
         />
       </div>
@@ -69,67 +66,68 @@ export function Hero() {
 
       {/* Content */}
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-        <h1
-          className="animate-rise text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-balance"
-        >
-          <span className="text-foreground">{"Hi, I'm "}</span>
+        <h1 className="animate-rise text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-balance">
+          <span className="text-foreground">{"Hi, I’m "}</span>
           <span className="text-primary">Rahmad Rizki</span>
         </h1>
 
         {/* Measured as the LCP element on mobile: no opacity fade, no delay. */}
-        <p
-          className="animate-rise mt-6 text-lg sm:text-xl md:text-2xl text-muted-foreground max-w-5xl mx-auto text-pretty"
-        >
-          <span className="text-foreground font-medium">Full Stack Developer | Software Engineer | Forward Deployed Engineer</span>
-          <span className="block mt-2 text-base sm:text-lg md:text-xl">Web, Mobile &amp; AI Applications for Business Workflows</span>
+        <p className="animate-rise mt-5 sm:mt-6 text-base sm:text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto text-pretty">
+          <span className="text-foreground font-medium">
+            Full Stack, Software &amp; Forward Deployed Engineer
+          </span>
+          <span className="block mt-2 text-sm sm:text-lg md:text-xl">
+            Web, Mobile &amp; AI Applications for Business Workflows
+          </span>
         </p>
 
-        {/* CTA Buttons */}
+        {/* CTA Buttons — Primary recruiter action: Ask My AI */}
         <div
-          className="animate-fade-up mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
-          style={{ animationDelay: "0.3s" }}
+          className="animate-fade-up mt-8 sm:mt-10 mx-auto flex max-w-md flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center"
+          style={{ animationDelay: "0.25s" }}
         >
-          <m.a
-            href="#projects"
-            onClick={(e) => {
-              e.preventDefault()
-              document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })
-            }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-xl font-semibold text-lg hover:bg-primary/90 transition-all shadow-lg shadow-primary/25"
+          <m.button
+            type="button"
+            onClick={handleOpenChatbot}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98] sm:w-auto"
           >
-            View My Work
-          </m.a>
-          <m.a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault()
-              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
-            }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-secondary text-secondary-foreground rounded-xl font-semibold text-lg hover:bg-secondary/80 transition-all border border-border"
-          >
-            Get In Touch
-          </m.a>
-          <m.a
-            href="https://drive.google.com/file/d/1eJC581O-3jCJcRirbylo5mdYUhYFhA7a/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-secondary text-secondary-foreground rounded-xl font-semibold text-lg hover:bg-secondary/80 transition-all border border-border"
-          >
-            <Download className="w-5 h-5" aria-hidden="true" />
-            View Resume
-          </m.a>
+            <MessageCircleQuestion className="h-5 w-5 shrink-0" aria-hidden="true" />
+            Ask My AI
+          </m.button>
+
+          <div className="grid grid-cols-2 gap-3 sm:flex sm:items-center">
+            <m.a
+              href="#projects"
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })
+              }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-border bg-secondary px-5 text-sm sm:text-base font-semibold text-secondary-foreground transition-colors hover:bg-secondary/80 active:scale-[0.98]"
+            >
+              View Work
+            </m.a>
+            <m.a
+              href="https://drive.google.com/file/d/1eJC581O-3jCJcRirbylo5mdYUhYFhA7a/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-border bg-secondary px-5 text-sm sm:text-base font-semibold text-secondary-foreground transition-colors hover:bg-secondary/80 active:scale-[0.98]"
+            >
+              <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Resume
+            </m.a>
+          </div>
         </div>
 
         {/* Social Links */}
         <div
-          className="animate-fade-up mt-12 flex items-center justify-center gap-4"
-          style={{ animationDelay: "0.4s" }}
+          className="animate-fade-up mt-8 sm:mt-10 flex items-center justify-center gap-3"
+          style={{ animationDelay: "0.35s" }}
         >
           {[
             { icon: Github, href: "https://github.com/rizky-rahmad", label: "GitHub" },
@@ -141,37 +139,16 @@ export function Hero() {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.1, y: -2 }}
-              whileTap={{ scale: 0.9 }}
-              className="p-3 rounded-full bg-secondary/50 border border-border hover:bg-secondary hover:border-primary/50 transition-all group"
+              whileHover={{ scale: 1.08, y: -2 }}
+              whileTap={{ scale: 0.94 }}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-secondary/60 text-muted-foreground transition-colors hover:border-primary/50 hover:bg-secondary hover:text-primary active:scale-95"
               aria-label={social.label}
             >
-              <social.icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+              <social.icon className="h-5 w-5" aria-hidden="true" />
             </m.a>
           ))}
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-      <m.button
-        onClick={handleScrollToAbout}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 group"
-        aria-label="Scroll to about section"
-      >
-        <m.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="flex flex-col items-center gap-2"
-        >
-          <span className="text-xs text-muted-foreground uppercase tracking-widest group-hover:text-primary transition-colors">
-            Scroll Down
-          </span>
-          <ArrowDown className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-        </m.div>
-      </m.button>
     </section>
   )
 }

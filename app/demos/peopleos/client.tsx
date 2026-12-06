@@ -28,8 +28,8 @@ export function PeopleOsClient() {
   return (
     <main>
       <DemoShell
-        title="PeopleOS — HR Platform"
-        description="HR overview, two-step leave approval, shift scheduling with GPS clock-in, and the hiring pipeline — rebuilt from the production app. Fictional data, everything runs in your browser."
+        title="PeopleOS"
+        description="HR overview, two-step leave approvals, shift clock-in, and hiring pipeline."
       >
         <PosShell active={active} onNav={setActive}>
           {active === "dashboard" && <DashboardDemo />}

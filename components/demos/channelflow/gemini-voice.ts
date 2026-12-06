@@ -1,6 +1,11 @@
 "use client";
 
 import type { Lang, VoiceEngine, VoiceEngineEvents } from "./voice-demo";
+import {
+  buildVoiceInstruction,
+  VOICE_LANGUAGE_CODE,
+  VOICE_VAD_CONFIG,
+} from "@/content/demos/voice-knowledge";
 
 /* ------------------------------------------------------------------ */
 /* Live Qwen… no — Gemini Live voice engine. Implements the VoiceEngine */
@@ -22,18 +27,8 @@ const INPUT_RATE = 16000;
 const OUTPUT_RATE = 24000;
 const MINT_TIMEOUT_MS = 15_000;
 const WS_OPEN_TIMEOUT_MS = 10_000;
+const SILENT_WAIT_MS = 2_500; // nudge Gemini 3.8 Live if it transcribed speech and sits silent
 const MAX_ATTEMPTS = 2; // initial try + one retry on silent WS stall
-
-/* Persona: deliberately general. This tab demos that a live voice agent
-   works (mic -> Gemini Live -> speaker + transcript), not what it knows.
-   Knowledge (resume.json) will be wired into systemInstruction later; until
-   then the agent must not invent personal facts — see NO_FACTS below. */
-const NO_FACTS =
-  "This is only a demo that a live voice agent works, so you have no information about any real person, company, or project. If asked for facts about Rizky, his work, or anything you were not told here, say honestly that this demo has no knowledge connected yet instead of guessing. If you mention the portfolio owner, call him Rizki — never use his full name.";
-const INSTRUCTIONS: Record<Lang, string> = {
-  en: "You are a friendly voice assistant on Rahmad Rizki's portfolio demo. Speak English. Keep replies short and conversational — one or two sentences, spoken style, no lists, no URLs, no markdown. You are a preview of the Channelflow voice agent and can chat about anything. Never claim to complete real bookings or take real actions; this demo has no backend. " + NO_FACTS,
-  id: "You are a friendly voice assistant on Rahmad Rizki's portfolio demo. Reply entirely in Indonesian. Keep replies short and conversational — one or two sentences, spoken style, no lists, no URLs, no markdown. You are a preview of the Channelflow voice agent and can chat about anything. Never claim to complete real bookings or take real actions; this demo has no backend. " + NO_FACTS,
-};
 
 const WORKLETS = `
 class Capture extends AudioWorkletProcessor {
@@ -69,7 +64,7 @@ class Playback extends AudioWorkletProcessor {
     super();
     this.queue = []; this.offset = 0;
     this.step = ${OUTPUT_RATE} / sampleRate; this.pos = 0; this.a = 0; this.b = 0;
-    this.preRoll = ${OUTPUT_RATE / 10}; // 100 ms of 24 kHz sound before the first sample out
+    this.preRoll = ${Math.round(OUTPUT_RATE * 0.06)}; // 60 ms of 24 kHz sound before the first sample out
     this.buffered = 0; this.started = false;
     this.starved = false; this.last = 0;
     this.port.onmessage = ({ data }) => {
@@ -184,6 +179,7 @@ export class GeminiVoiceEngine implements VoiceEngine {
   private finished = false;
   private failed = false; // terminal failure already reported; sockets closing after this stay silent
   private openTimer = 0;
+  private silentTimer = 0;
   private epoch = 0; // bumped per attempt; stale sockets from a previous attempt stay silent
   private raf = 0;
   private freq: Uint8Array | null = null;
@@ -269,7 +265,14 @@ export class GeminiVoiceEngine implements VoiceEngine {
     const myEpoch = ++this.epoch;
     const stale = () => myEpoch !== this.epoch;
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      this.stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          channelCount: 1,
+        },
+      });
     } catch {
       throw new Error("Microphone blocked — allow mic access and try again.");
     }
@@ -344,8 +347,13 @@ export class GeminiVoiceEngine implements VoiceEngine {
                 responseModalities: ["AUDIO"],
                 speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } },
               },
-              systemInstruction: { parts: [{ text: INSTRUCTIONS[lang] }] },
-              inputAudioTranscription: {},
+              realtimeInputConfig: {
+                automaticActivityDetection: VOICE_VAD_CONFIG,
+              },
+              systemInstruction: { parts: [{ text: buildVoiceInstruction(lang) }] },
+              inputAudioTranscription: {
+                languageCodes: [VOICE_LANGUAGE_CODE[lang]],
+              },
               outputAudioTranscription: {},
               sessionResumption: {},
             },
@@ -410,17 +418,27 @@ export class GeminiVoiceEngine implements VoiceEngine {
     }
     if (content.interrupted) {
       // Barge-in: stop what is playing, the new turn replaces it.
+      this.clearSilentWatchdog();
       this.playback?.port.postMessage("clear");
       this.flushTurn();
     }
-    if (content.inputTranscription?.text) this.userBuf += content.inputTranscription.text;
-    if (content.outputTranscription?.text) this.agentBuf += content.outputTranscription.text;
+    if (content.inputTranscription?.text) {
+      this.userBuf += content.inputTranscription.text;
+      this.events.onPartialLine?.({ who: "you", text: this.userBuf.trim() });
+      this.armSilentWatchdog();
+    }
+    if (content.outputTranscription?.text) {
+      this.clearSilentWatchdog();
+      this.agentBuf += content.outputTranscription.text;
+      this.events.onPartialLine?.({ who: "agent", text: this.agentBuf.trim() });
+    }
     // One postMessage per server message, not per part: a reply streams
     // dozens of small parts and each hop costs GC churn on the audio thread.
     const chunks: Int16Array[] = [];
     let total = 0;
     for (const part of content.modelTurn?.parts ?? []) {
       if (!part.inlineData?.data) continue;
+      this.clearSilentWatchdog();
       const samples = base64ToInt16(part.inlineData.data);
       chunks.push(samples);
       total += samples.length;
@@ -437,7 +455,27 @@ export class GeminiVoiceEngine implements VoiceEngine {
       }
       this.playback?.port.postMessage(merged.buffer, [merged.buffer]);
     }
-    if (content.turnComplete) this.flushTurn();
+    if (content.turnComplete) {
+      this.clearSilentWatchdog();
+      this.flushTurn();
+    }
+  }
+
+  private armSilentWatchdog() {
+    this.clearSilentWatchdog();
+    this.silentTimer = window.setTimeout(() => {
+      this.silentTimer = 0;
+      if (!this.ready || this.finished || this.failed) return;
+      if (!this.userBuf.trim() || this.agentBuf.trim()) return;
+      this.send({ clientContent: { turnComplete: true } });
+    }, SILENT_WAIT_MS);
+  }
+
+  private clearSilentWatchdog() {
+    if (this.silentTimer) {
+      window.clearTimeout(this.silentTimer);
+      this.silentTimer = 0;
+    }
   }
 
   private flushTurn() {
@@ -445,6 +483,7 @@ export class GeminiVoiceEngine implements VoiceEngine {
     const agent = this.agentBuf.trim();
     this.userBuf = "";
     this.agentBuf = "";
+    this.events.onPartialLine?.(null);
     if (user) {
       this.turns += 1;
       this.events.onLine({ who: "you", text: user });
@@ -488,6 +527,7 @@ export class GeminiVoiceEngine implements VoiceEngine {
   private cleanup() {
     cancelAnimationFrame(this.raf);
     window.clearTimeout(this.openTimer);
+    this.clearSilentWatchdog();
     try {
       this.ws?.close();
     } catch {

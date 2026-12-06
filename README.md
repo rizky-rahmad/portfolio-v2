@@ -71,8 +71,9 @@ covered by a Playwright audit (`npm run demo:audit`, needs `npm run dev` on
 | ![Channelflow AI inbox: agent draft awaiting staff approval](docs/demos-channelflow.jpg) | ![PeopleOS HR overview dashboard with headcount charts](docs/demos-peopleos.jpg) | ![Unicorn CMS visual editor canvas with add palette](docs/demos-unicorn-cms.jpg) |
 | Approve an AI draft, watch a sensitive chat hand off to a human. | Two-step leave approvals, shift schedule with GPS clock-in, hiring pipeline. | Click to add blocks, drag to reorder, switch devices, undo anything. |
 
-The one exception is the Voice tab: a live call with the agent over Gemini Live
-(single-use token per call, 5 calls per hour per visitor, mic required).
+The one exception is the Voice tab: a live call with a general business
+concierge agent over Gemini Live with real-time streaming transcripts and tuned
+VAD (single-use token per call, 5 calls per hour per visitor, mic required).
 
 ### Resilience where it actually failed
 

@@ -143,10 +143,15 @@ Conventions that keep the mocks faithful and the homepage safe:
   `--font-demo-mont`) scoped to the demo `<main>`, never global.
 - **Heavy panels load via `next/dynamic` with `ssr: false`.**
 - Mock data lives in `content/demos/*`; shell/chrome in
-  `components/demos/demo-shell.tsx`. Navbar anchor links fall back to
+  `components/demos/demo-shell.tsx`. Navbar and Footer anchor links fall back to
   `window.location.href = "/..."` when the target section isn't on the page.
-- Voice-agent demo is deliberately deferred (noted in the Channelflow demo
-  description); don't re-add a Voice tab without being asked.
+- Mobile-first shell conventions (Hallmark polish): keep `max-w-7xl` container
+  width consistent across `/` and `/demos/*`, `overflow-x: clip` on `html` and
+  `body`, compact `DemoShell` headers/footer on mobile so demos appear above the
+  fold, `min-h-11` touch targets, and no `transition-all` or tracked-caps
+  section eyebrows. Hero's primary CTA ("Ask My AI") opens `ChatbotWidget` via
+  the `open-rizky-chatbot` window event; on mobile the chatbot opens as a
+  bottom sheet with `16px` input (no iOS zoom) and recruiter starter prompts.
 
 Verification rule: after touching a demo, run `npm run build`, then with the
 dev server up run `npm run demo:audit` (`scripts/demo-audit.mjs`, needs
@@ -158,12 +163,29 @@ The Voice tab (`components/demos/channelflow/voice-demo.tsx`) is live, not a
 mock: the browser opens a WebSocket straight to Gemini Live
 (`gemini-3.8-live`, voice Puck) with a single-use ephemeral token minted by
 `POST /api/voice/token` (edge, 5 sessions/IP/hour via Upstash, persona + voice
-locked inside the token). `GEMINI_API_KEY` never leaves the server. Call logic
-lives behind the `VoiceEngine` interface (`gemini-voice.ts`); the scripted
-`SimulatedVoiceEngine` remains as fallback and for audit (`?voice=preview`
-forces it — the audit must never mint real tokens, quota is 5/hour).
-Playwright can't do mic audio, so audit covers the preview path + route
-validation only; real calls need manual QA with a mic.
+locked inside the token). `GEMINI_API_KEY` never leaves the server. Spoken
+persona, guardrails, and the fictional general business Knowledge Base
+(*Channelflow Demo Concierge* — intentionally general, never *This Is Bali*
+restaurant specifics) live in `content/demos/voice-knowledge.ts` and are shared
+between `token/route.ts` and `gemini-voice.ts`.
+
+Voice latency & VAD constraints (verified end-to-end with 16kHz PCM audio):
+- Keep `startOfSpeechSensitivity` unset (Google's balanced default). Setting
+  `START_SENSITIVITY_HIGH` hallucinates short words from ambient noise; setting
+  `START_SENSITIVITY_LOW` misses real mic speech.
+- Keep `endOfSpeechSensitivity: "END_SENSITIVITY_HIGH"`, `silenceDurationMs: 500`,
+  `prefixPaddingMs: 150`, and `inputAudioTranscription.languageCodes` (`en-US` /
+  `id-ID`) for fast turn-end detection.
+- `gemini-voice.ts` uses `echoCancellation`/`noiseSuppression`/`autoGainControl`,
+  a `60ms` playback `preRoll`, a `2.5s` silent-wait watchdog (nudges Gemini 3.8
+  Live if it transcribes speech and stalls), and real-time `onPartialLine`
+  streaming transcripts.
+- Call logic lives behind the `VoiceEngine` interface (`gemini-voice.ts`); the
+  scripted `SimulatedVoiceEngine` remains as fallback and for audit
+  (`?voice=preview` forces it — the audit must never mint real tokens, quota is
+  5/hour). When changing voice logic, verify correctness end-to-end against
+  `/api/voice/token` and real PCM audio on the Gemini Live WebSocket, not only
+  typecheck/unit tests.
 
 ## Environment
 
@@ -201,7 +223,7 @@ Cloudflare dashboard would make it 100 at the cost of losing analytics.
 
 ## Current focus
 
-Content updates, interactive project demos (`app/demos/*`), and
-performance/SEO. Recent commits were LCP work — check the
-build output and Lighthouse before and after anything that touches the hero,
-fonts, or above-the-fold images.
+Mobile-first UI/UX polish (Hallmark), interactive project demos (`app/demos/*`),
+live Gemini Voice Agent latency/KB quality, and performance/SEO. Always verify
+real end-to-end correctness (Playwright/live endpoints/PCM audio) alongside
+`npm run build` and `npm test` before pushing.

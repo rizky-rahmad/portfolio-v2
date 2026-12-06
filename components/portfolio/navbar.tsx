@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { m, AnimatePresence } from "framer-motion"
-import { Menu, X } from "lucide-react"
+import { Menu, X, MessageCircleQuestion } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const navLinks = [
@@ -19,21 +19,18 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("")
-  // Di-set setelah mount agar sama antara SSR dan client (hindari hydration mismatch).
   const [isDemosPage, setIsDemosPage] = useState(false)
 
   useEffect(() => {
     setIsDemosPage(window.location.pathname.startsWith("/demos"))
     let ticking = false
 
-    // Batch DOM reads into one rAF callback per frame to avoid layout
-    // thrashing / forced reflows on every scroll event (a TBT contributor).
     const update = () => {
       ticking = false
       setIsScrolled(window.scrollY > 50)
 
       const scrollPosition = window.scrollY + 100
-      const sections = navLinks.map(link => link.href.substring(1))
+      const sections = navLinks.map((link) => link.href.substring(1))
 
       for (const section of sections.reverse()) {
         const element = document.getElementById(section)
@@ -55,10 +52,24 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  // Lock body scroll and close on Escape when mobile menu is open
+  useEffect(() => {
+    if (!isMobileMenuOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false)
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [isMobileMenuOpen])
+
   const handleNavClick = (href: string) => {
     setIsMobileMenuOpen(false)
     if (href.startsWith("/") && !href.startsWith("/#")) {
-      // Route link (mis. /demos) — pindah halaman, bukan scroll section.
       window.location.href = href
       return
     }
@@ -66,72 +77,69 @@ export function Navbar() {
     if (element) {
       element.scrollIntoView({ behavior: "smooth" })
     } else if (href.startsWith("#")) {
-      // Dipakai dari halaman demo (/demos/*) — section hanya ada di homepage.
       window.location.href = `/${href}`
     }
   }
 
-  // Highlight "Demos" saat pengunjung ada di halaman demo mana pun.
+  const handleOpenChatbot = () => {
+    setIsMobileMenuOpen(false)
+    window.dispatchEvent(new CustomEvent("open-rizky-chatbot"))
+  }
+
   const isActive = (href: string) =>
     href === "/demos" ? isDemosPage : activeSection === href.substring(1)
 
   return (
     <>
       <m.header
-        initial={{ y: -100 }}
+        initial={{ y: -80 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          isScrolled
-            ? "bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-background/20"
+          "fixed top-0 left-0 right-0 z-50 transition-colors duration-300",
+          isScrolled || isMobileMenuOpen
+            ? "bg-background/95 border-b border-border"
             : "bg-transparent"
         )}
       >
         <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 sm:h-20 items-center justify-between">
+          <div className="flex h-16 sm:h-20 items-center justify-between gap-2">
             {/* Logo */}
             <m.a
               href="#"
               onClick={(e) => {
                 e.preventDefault()
+                setIsMobileMenuOpen(false)
                 if (window.location.pathname !== "/") {
                   window.location.href = "/"
                 } else {
                   window.scrollTo({ top: 0, behavior: "smooth" })
                 }
               }}
-              className="group flex items-center gap-2"
+              className="group flex min-h-11 items-center gap-2.5 whitespace-nowrap"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
-              <div className="relative">
-                <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20">
-                  <span className="text-primary font-bold text-lg sm:text-xl">R</span>
-                </div>
-                <div className="absolute inset-0 rounded-lg bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-primary/20 bg-primary/10">
+                <span className="text-lg sm:text-xl font-bold text-primary">R</span>
               </div>
-              <div className="hidden sm:block">
-                <span className="text-foreground font-semibold text-lg">Rizky</span>
-                <span className="text-primary font-semibold text-lg">.</span>
-              </div>
+              <span className="text-base sm:text-lg font-semibold text-foreground">
+                Rizky<span className="text-primary">.</span>
+              </span>
             </m.a>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-1">
-              {navLinks.map((link, index) => (
-                <m.a
+            <div className="hidden lg:flex items-center gap-1">
+              {navLinks.map((link) => (
+                <a
                   key={link.href}
                   href={link.href}
                   onClick={(e) => {
                     e.preventDefault()
                     handleNavClick(link.href)
                   }}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
                   className={cn(
-                    "relative px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-lg",
+                    "relative whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200",
                     isActive(link.href)
                       ? "text-primary"
                       : "text-muted-foreground hover:text-foreground"
@@ -141,59 +149,72 @@ export function Navbar() {
                   {isActive(link.href) && (
                     <m.div
                       layoutId="activeSection"
-                      className="absolute inset-0 bg-primary/10 rounded-lg -z-10"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                      className="absolute inset-0 -z-10 rounded-lg bg-primary/10"
+                      transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                     />
                   )}
-                </m.a>
+                </a>
               ))}
             </div>
 
-            {/* CTA Button */}
-            <div className="hidden md:block">
-              <m.a
+            {/* Desktop CTA Button */}
+            <div className="hidden lg:block">
+              <a
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault()
                   handleNavClick("#contact")
                 }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-lg font-medium text-sm hover:bg-primary/90 transition-colors"
+                className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]"
               >
-                {"Let's Talk"}
-              </m.a>
+                {"Let’s Talk"}
+              </a>
             </div>
 
-            {/* Mobile Menu Button */}
-            <m.button
-              whileTap={{ scale: 0.9 }}
+            {/* Mobile / Tablet Menu Button (shows below lg so tablet nav never wraps) */}
+            <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-secondary hover:text-primary active:scale-95 lg:hidden"
               aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
             >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </m.button>
+              {isMobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+            </button>
           </div>
         </nav>
       </m.header>
 
-      {/* Mobile Menu */}
+      {/* Mobile / Tablet Menu Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <m.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 md:hidden"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-50 overflow-y-auto bg-background pt-20 pb-8 lg:hidden"
           >
-            <div 
-              className="absolute inset-0 bg-background/95 backdrop-blur-xl"
-              onClick={() => setIsMobileMenuOpen(false)}
-            />
-            <nav className="relative pt-24 px-6">
-              <div className="flex flex-col gap-2">
+            {/* Close button bar aligned with fixed header */}
+            <div className="fixed top-0 left-0 right-0 z-10 flex h-16 items-center justify-between border-b border-border bg-background px-4 sm:h-20 sm:px-6">
+              <span className="flex items-center gap-2.5 text-base font-semibold text-foreground">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-lg font-bold text-primary">
+                  R
+                </span>
+                Rizky<span className="text-primary">.</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-secondary hover:text-primary active:scale-95"
+                aria-label="Close menu"
+              >
+                <X size={24} aria-hidden="true" />
+              </button>
+            </div>
+
+            <nav className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
+              <div className="flex flex-col gap-1.5">
                 {navLinks.map((link, index) => (
                   <m.a
                     key={link.href}
@@ -202,32 +223,40 @@ export function Navbar() {
                       e.preventDefault()
                       handleNavClick(link.href)
                     }}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.03 }}
                     className={cn(
-                      "px-4 py-3 text-lg font-medium rounded-lg transition-colors",
+                      "flex min-h-12 items-center rounded-xl px-4 py-3 text-base font-medium transition-colors",
                       isActive(link.href)
-                        ? "text-primary bg-primary/10"
-                        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                        ? "bg-primary/10 text-primary"
+                        : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                     )}
                   >
                     {link.label}
                   </m.a>
                 ))}
-                <m.a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    handleNavClick("#contact")
-                  }}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: navLinks.length * 0.1 }}
-                  className="mt-4 inline-flex items-center justify-center gap-2 px-5 py-3 bg-primary text-primary-foreground rounded-lg font-medium text-lg"
-                >
-                  {"Let's Talk"}
-                </m.a>
+
+                <div className="mt-4 grid grid-cols-1 gap-3 border-t border-border pt-4 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={handleOpenChatbot}
+                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]"
+                  >
+                    <MessageCircleQuestion className="h-5 w-5" aria-hidden="true" />
+                    Ask My AI
+                  </button>
+                  <a
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      handleNavClick("#contact")
+                    }}
+                    className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-border bg-secondary px-5 text-base font-semibold text-secondary-foreground transition-colors hover:bg-secondary/80 active:scale-[0.98]"
+                  >
+                    {"Let’s Talk"}
+                  </a>
+                </div>
               </div>
             </nav>
           </m.div>

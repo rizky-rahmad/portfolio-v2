@@ -1,7 +1,7 @@
-// components/chatbot/ChatbotWidget.tsx
+// components/chatbot/ChatBotWidget.tsx
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import {
   BotMessageSquare,
@@ -21,37 +21,51 @@ import {
   type Message,
 } from "@/lib/chat-history";
 
-export function ChatbotWidget() {
-  // 1. Tambahkan state isMounted untuk mencegah Hydration Error
-  const [isMounted, setIsMounted] = useState(false);
+const STARTER_PROMPTS = [
+  "What AI systems has Rahmad built?",
+  "Summarize his impact at PT Unicorn",
+  "Is he open to remote roles?",
+];
 
+export function ChatbotWidget() {
+  const [isMounted, setIsMounted] = useState(false);
+  const [isDemosRoute, setIsDemosRoute] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([GREETING]);
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // 2. Only flip isMounted on the client. The history load rides along here so
-  // it happens before the first save, otherwise the greeting would overwrite it.
   useEffect(() => {
     const saved = loadHistory();
     if (saved) setMessages(saved);
+    setIsDemosRoute(window.location.pathname.startsWith("/demos"));
     setIsMounted(true);
+
+    const handleOpenEvent = () => setIsOpen(true);
+    window.addEventListener("open-rizky-chatbot", handleOpenEvent);
+    return () => window.removeEventListener("open-rizky-chatbot", handleOpenEvent);
   }, []);
 
-  // Persist after every change. isMounted gates it so the very first commit
-  // cannot write the default greeting over a stored conversation.
   useEffect(() => {
     if (!isMounted) return;
     saveHistory(messages);
   }, [messages, isMounted]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   const clearHistory = () => {
     setMessages([GREETING]);
     clearStoredHistory();
   };
 
-  // 3. Auto-scroll ke pesan terbaru atau saat jendela chat baru dibuka
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => {
@@ -60,185 +74,238 @@ export function ChatbotWidget() {
     }
   }, [messages, isOpen]);
 
-  const handleSend = async () => {
-    if (!input.trim() || isLoading) return;
+  const sendMessageText = useCallback(
+    async (text: string) => {
+      const userMessage = text.trim();
+      if (!userMessage || isLoading) return;
 
-    const userMessage = input.trim();
-    setInput(""); // Clear input
-    setMessages((prev) => [...prev, { role: "user", content: userMessage }]);
-    setIsLoading(true);
+      setInput("");
+      setMessages((prev) => [...prev, { role: "user", content: userMessage }]);
+      setIsLoading(true);
 
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: userMessage }),
-        // Two models at 12s each, plus slack; past this the visitor gets an answer, not a spinner.
-        signal: AbortSignal.timeout(30_000),
-      });
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: userMessage }),
+          signal: AbortSignal.timeout(30_000),
+        });
 
-      const data = await response.json();
+        const data = await response.json();
 
-      if (data.response) {
-        setMessages((prev) => [...prev, { role: "ai", content: data.response }]);
-      } else {
+        if (data.response) {
+          setMessages((prev) => [...prev, { role: "ai", content: data.response }]);
+        } else {
+          setMessages((prev) => [
+            ...prev,
+            { role: "ai", content: "Sorry, technical problems." },
+          ]);
+        }
+      } catch (error) {
+        console.error("Chat error:", error);
         setMessages((prev) => [
           ...prev,
-          { role: "ai", content: "Sorry, technical problems." },
+          { role: "ai", content: "Sorry, Gemini server is Error." },
         ]);
+      } finally {
+        setIsLoading(false);
       }
-    } catch (error) {
-      console.error("Chat error:", error);
-      setMessages((prev) => [
-        ...prev,
-        { role: "ai", content: "Sorry, Gemini server is Error." },
-      ]);
-    } finally {
-      setIsLoading(false);
-    }
+    },
+    [isLoading]
+  );
+
+  const handleSend = () => {
+    void sendMessageText(input);
   };
 
-  // 4. Jika belum mount di client, jangan render apa-apa (mencegah error server vs client)
   if (!isMounted) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-      {/* Chat Window */}
+    <>
       <AnimatePresence>
         {isOpen && (
-          <m.div
-            initial={{ opacity: 0, y: 50, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 50, scale: 0.9 }}
-            className="mb-4 w-[350px] sm:w-[400px] h-[500px] bg-secondary border border-border rounded-2xl shadow-2xl overflow-hidden flex flex-col"
-          >
-            {/* Header */}
-            <div className="p-4 bg-primary text-primary-foreground flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-primary-foreground/10 border border-primary-foreground/20">
-                  <BotMessageSquare className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg">Ask Rizky AI</h3>
-                  <p className="text-xs text-primary-foreground/80">
-                    Answers only based on Rahmad's experience and qualifications.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-1">
-                {messages.length > 1 && (
-                  <button
-                    onClick={clearHistory}
-                    aria-label="Clear chat history"
-                    title="Clear chat history"
-                    className="p-1.5 rounded-full hover:bg-black/20 transition"
-                  >
-                    <Trash2 className="w-[18px] h-[18px]" />
-                  </button>
-                )}
-                <button
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Close chat"
-                  className="p-1.5 rounded-full hover:bg-black/20 transition"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
+          <>
+            {/* Mobile backdrop */}
+            <m.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsOpen(false)}
+              className="fixed inset-0 z-50 bg-background/70 sm:hidden"
+              aria-hidden="true"
+            />
 
-            {/* Messages Area */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-background">
-              {messages.map((msg, index) => (
-                <div
-                  key={index}
-                  className={`flex ${
-                    msg.role === "user" ? "justify-end" : "justify-start"
-                  }`}
-                >
+            {/* Responsive Chat Sheet (bottom sheet on mobile, floating card on desktop) */}
+            <m.div
+              role="dialog"
+              aria-label="Ask Rizky AI"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 24 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-x-3 bottom-3 z-50 flex max-h-[82dvh] flex-col overflow-hidden rounded-2xl border border-border bg-secondary sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[520px] sm:max-h-[80dvh] sm:w-[400px]"
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between gap-2 bg-primary px-4 py-3 text-primary-foreground">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary-foreground/20 bg-primary-foreground/10">
+                    <BotMessageSquare className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="truncate text-base font-semibold leading-tight">
+                      Ask Rizky AI
+                    </h3>
+                    <p className="truncate text-xs text-primary-foreground/85">
+                      Grounded in Rahmad’s real experience.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-1">
+                  {messages.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={clearHistory}
+                      aria-label="Clear chat history"
+                      title="Clear chat history"
+                      className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-primary-foreground/15 active:scale-95"
+                    >
+                      <Trash2 className="h-[18px] w-[18px]" aria-hidden="true" />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    aria-label="Close chat"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-primary-foreground/15 active:scale-95"
+                  >
+                    <X className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Messages Area */}
+              <div className="flex-1 space-y-4 overflow-y-auto bg-background p-4">
+                {messages.map((msg, index) => (
                   <div
-                    className={`max-w-[85%] px-4 py-3 rounded-xl text-sm ${
-                      msg.role === "user"
-                        ? "bg-primary text-primary-foreground rounded-br-none whitespace-pre-wrap"
-                        : "bg-secondary text-foreground rounded-bl-none border border-border"
+                    key={index}
+                    className={`flex ${
+                      msg.role === "user" ? "justify-end" : "justify-start"
                     }`}
                   >
-                    {msg.role === "user" ? (
-                      msg.content
-                    ) : (
-                      // 5. Bungkus dengan div, letakkan className di sini
-                      <div className="space-y-3">
-                        <ReactMarkdown
-                          components={{
-                            ul: ({ node: _node, ...props }: any) => (
-                              <ul className="list-disc pl-4 space-y-1" {...props} />
-                            ),
-                            ol: ({ node: _node, ...props }: any) => (
-                              <ol className="list-decimal pl-4 space-y-1" {...props} />
-                            ),
-                            li: ({ node: _node, ...props }: any) => (
-                              <li className="leading-relaxed" {...props} />
-                            ),
-                            p: ({ node: _node, ...props }: any) => (
-                              <p className="leading-relaxed" {...props} />
-                            ),
-                            strong: ({ node: _node, ...props }: any) => (
-                              <strong className="font-semibold" {...props} />
-                            ),
-                          }}
-                        >
-                          {msg.content}
-                        </ReactMarkdown>
-                      </div>
-                    )}
+                    <div
+                      className={`max-w-[85%] rounded-xl px-4 py-3 text-sm ${
+                        msg.role === "user"
+                          ? "rounded-br-none bg-primary text-primary-foreground whitespace-pre-wrap"
+                          : "rounded-bl-none border border-border bg-secondary text-foreground"
+                      }`}
+                    >
+                      {msg.role === "user" ? (
+                        msg.content
+                      ) : (
+                        <div className="space-y-3">
+                          <ReactMarkdown
+                            components={{
+                              ul: ({ node: _node, ...props }: any) => (
+                                <ul className="list-disc space-y-1 pl-4" {...props} />
+                              ),
+                              ol: ({ node: _node, ...props }: any) => (
+                                <ol className="list-decimal space-y-1 pl-4" {...props} />
+                              ),
+                              li: ({ node: _node, ...props }: any) => (
+                                <li className="leading-relaxed" {...props} />
+                              ),
+                              p: ({ node: _node, ...props }: any) => (
+                                <p className="leading-relaxed" {...props} />
+                              ),
+                              strong: ({ node: _node, ...props }: any) => (
+                                <strong className="font-semibold" {...props} />
+                              ),
+                            }}
+                          >
+                            {msg.content}
+                          </ReactMarkdown>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
-              {isLoading && (
-                <div className="flex justify-start">
-                  <div className="max-w-[80%] px-4 py-3 rounded-xl bg-secondary text-foreground rounded-bl-none border border-border flex items-center gap-2">
-                    <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
-                    <span className="text-muted-foreground text-xs">
-                      Thinking...
-                    </span>
-                  </div>
-                </div>
-              )}
-              <div ref={messagesEndRef} />
-            </div>
+                ))}
 
-            {/* Input Area */}
-            <div className="p-3 bg-secondary border-t border-border flex items-center gap-2">
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyPress={(e) => e.key === "Enter" && handleSend()}
-                placeholder="Ask something..."
-                className="flex-1 p-2.5 text-sm bg-background border border-border rounded-xl focus:ring-1 focus:ring-primary focus:border-primary outline-none"
-              />
-              <button
-                onClick={handleSend}
-                disabled={isLoading}
-                className="p-2.5 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 transition"
-              >
-                <SendHorizontal className="w-5 h-5" />
-              </button>
-            </div>
-          </m.div>
+                {/* Recruiter starter prompts when conversation is fresh */}
+                {messages.length === 1 && !isLoading && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {STARTER_PROMPTS.map((prompt) => (
+                      <button
+                        key={prompt}
+                        type="button"
+                        onClick={() => void sendMessageText(prompt)}
+                        className="min-h-11 rounded-lg border border-border bg-card px-3 py-2 text-left text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary active:scale-[0.98]"
+                      >
+                        {prompt}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {isLoading && (
+                  <div className="flex justify-start">
+                    <div className="flex max-w-[80%] items-center gap-2 rounded-xl rounded-bl-none border border-border bg-secondary px-4 py-3 text-foreground">
+                      <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-hidden="true" />
+                      <span className="text-xs text-muted-foreground">
+                        Thinking…
+                      </span>
+                    </div>
+                  </div>
+                )}
+                <div ref={messagesEndRef} />
+              </div>
+
+              {/* Input Area (16px font on mobile prevents iOS Safari zoom) */}
+              <div className="flex items-center gap-2 border-t border-border bg-secondary p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+                <input
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && handleSend()}
+                  placeholder="Ask about Rahmad’s work…"
+                  className="h-11 flex-1 rounded-xl border border-[color:var(--input-border)] bg-background px-3.5 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-primary sm:text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={handleSend}
+                  disabled={isLoading}
+                  aria-label="Send message"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-colors hover:bg-primary/90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <SendHorizontal className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+            </m.div>
+          </>
         )}
       </AnimatePresence>
 
-      {/* Floating Button (Sticky) */}
-      <m.button
-        onClick={() => setIsOpen(!isOpen)}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        className="p-4 rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 flex items-center gap-2"
-        aria-label="Open chat"
-      >
-        <MessageCircleQuestion className="w-6 h-6" />
-        <span className="font-semibold text-sm">Ask Me</span>
-      </m.button>
-    </div>
+      {/* Floating Button — hidden while sheet is open; icon-only on mobile /demos/* */}
+      {!isOpen && (
+        <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
+          <m.button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            className="flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-4 text-primary-foreground transition-colors hover:bg-primary/90 active:scale-95"
+            aria-label="Open chat"
+          >
+            <MessageCircleQuestion className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span
+              className={`whitespace-nowrap text-sm font-semibold ${
+                isDemosRoute ? "hidden sm:inline" : "inline"
+              }`}
+            >
+              Ask Me
+            </span>
+          </m.button>
+        </div>
+      )}
+    </>
   );
 }

@@ -1,23 +1,21 @@
 "use client"
 
 import { m, AnimatePresence } from "framer-motion"
-import { useInView } from "framer-motion"
-import { useRef, useState, useEffect } from "react"
+import { useState, useEffect } from "react"
 import { Award, ExternalLink, Calendar, CheckCircle2, X, ZoomIn } from "lucide-react"
 import Image from "next/image"
 
-// Highlighted Certification
 const featuredCertification = {
   title: "Microsoft Certified: Azure AI Fundamentals AI-900",
   issuer: "Microsoft",
   date: "Mar 2026",
-  description: "Demonstrated foundational knowledge of machine learning (ML) and artificial intelligence (AI) concepts and related Microsoft Azure services.",
+  description:
+    "Demonstrated foundational knowledge of machine learning (ML) and artificial intelligence (AI) concepts and related Microsoft Azure services.",
   skills: ["Artificial Intelligence", "Machine Learning", "Azure Cognitive Services", "Computer Vision"],
   image: "/images/certificates/azure_ai900.jpg",
   credentialUrl: "https://www.credly.com/badges/eaf57898-688e-412f-a1c0-557491c336f5/linked_in_profile",
 }
 
-// Other Certifications / Webinars
 const otherCertifications = [
   {
     title: "AI Productivity and AI API Integration for Developers",
@@ -37,98 +35,75 @@ const otherCertifications = [
     date: "2025",
     image: "/images/certificates/sertifikat_udemy.jpg",
   },
-  
 ]
 
 export function Certifications() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
-  
-  // State untuk mengontrol modal gambar
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null)
 
-  // Mencegah background scroll saat modal terbuka
   useEffect(() => {
-    if (selectedImage) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
+    if (!selectedImage) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImage(null)
     }
+    window.addEventListener("keydown", handleKeyDown)
     return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [selectedImage]);
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [selectedImage])
 
   return (
-    <section id="certifications" className="py-20 sm:py-32 relative overflow-hidden bg-background">
-      {/* Background decoration */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2" />
-      </div>
-
-      <div ref={ref} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="certifications" className="py-16 sm:py-28 relative bg-secondary/20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="text-primary text-sm font-semibold tracking-wider uppercase">
-            Achievements
-          </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
-            Licenses & Certifications
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
+            Licenses &amp; Certifications
           </h2>
-          <p className="mt-4 text-muted-foreground text-lg max-w-2xl mx-auto text-pretty">
+          <p className="mt-4 text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto text-pretty">
             Continuous learning and professional validations to stay ahead in the tech industry.
           </p>
-        </m.div>
+        </div>
 
         {/* Featured Certification (Azure AI-900) */}
-        <m.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mb-16 md:mb-24"
-        >
-          <div className="relative rounded-3xl overflow-hidden bg-card border border-primary/20 shadow-lg shadow-primary/5">
-            <div className="absolute top-0 right-0 p-32 bg-primary/5 blur-[100px] rounded-full" />
-            
-            <div className="grid md:grid-cols-2 gap-8 items-center p-6 sm:p-10 relative z-10">
+        <div className="mb-12 md:mb-16">
+          <div className="relative rounded-2xl overflow-hidden bg-card border border-primary/25">
+            <div className="grid md:grid-cols-2 gap-6 sm:gap-8 items-center p-5 sm:p-8 relative z-10">
               <div className="order-2 md:order-1">
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                    <Award className="w-6 h-6" />
+                <div className="flex items-center gap-2.5 mb-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Award className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <span className="text-primary font-semibold tracking-wide uppercase text-sm">
-                    Latest Achievement
+                  <span className="text-primary font-medium text-sm">
+                    Latest achievement
                   </span>
                 </div>
-                
-                <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4 leading-tight">
+
+                <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-3 leading-tight">
                   {featuredCertification.title}
                 </h3>
-                
-                <div className="flex items-center gap-4 text-sm text-muted-foreground mb-6">
+
+                <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-4">
                   <span className="font-medium text-foreground">{featuredCertification.issuer}</span>
                   <span className="flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4" />
+                    <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
                     {featuredCertification.date}
                   </span>
                 </div>
-                
-                <p className="text-muted-foreground leading-relaxed mb-6">
+
+                <p className="text-muted-foreground leading-relaxed mb-5">
                   {featuredCertification.description}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mb-8">
+                <div className="flex flex-wrap gap-2 mb-6">
                   {featuredCertification.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full bg-secondary text-secondary-foreground"
+                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-secondary text-secondary-foreground"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden="true" />
                       {skill}
                     </span>
                   ))}
@@ -139,88 +114,84 @@ export function Certifications() {
                     href={featuredCertification.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground rounded-lg font-medium text-sm hover:bg-primary/90 transition-colors"
+                    className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]"
                   >
                     <span>Show Credential</span>
-                    <ExternalLink className="w-4 h-4" />
+                    <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </a>
                 )}
               </div>
 
-              {/* Featured Certificate Image - Clickable */}
-              <div 
-                className="order-1 md:order-2 relative aspect-[4/3] md:aspect-auto md:h-full min-h-[250px] rounded-2xl overflow-hidden border border-border bg-muted/30 group cursor-pointer"
+              {/* Featured Certificate Image - Accessible button */}
+              <button
+                type="button"
                 onClick={() => setSelectedImage(featuredCertification.image)}
+                aria-label={`View full certificate: ${featuredCertification.title}`}
+                className="order-1 md:order-2 relative block w-full aspect-[4/3] rounded-xl overflow-hidden border border-border bg-muted/30 group cursor-pointer text-left transition-colors hover:border-primary/40"
               >
                 <Image
                   src={featuredCertification.image}
                   alt={featuredCertification.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <div className="p-3 bg-white/10 rounded-full backdrop-blur-sm border border-white/20 text-white shadow-lg">
-                        <ZoomIn className="w-8 h-8" />
-                    </div>
-                </div>
-              </div>
+                <span className="absolute bottom-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-background/85 border border-border text-foreground opacity-90 group-hover:opacity-100 transition-opacity">
+                  <ZoomIn className="w-5 h-5" aria-hidden="true" />
+                </span>
+              </button>
             </div>
           </div>
-        </m.div>
+        </div>
 
         {/* Other Training & Webinars Grid */}
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.4 }}
-        >
-          <div className="mb-8 rounded-xl border border-border bg-card p-5">
+        <div>
+          <div className="mb-8 rounded-2xl border border-border bg-card p-5 sm:p-6">
             <h3 className="font-semibold text-foreground">Memulai Pemrograman dengan Python</h3>
-            <p className="mt-2 text-sm text-muted-foreground">Dicoding Indonesia | Jun 2026 – Jun 2029</p>
+            <p className="mt-1.5 text-sm text-muted-foreground">Dicoding Indonesia, Jun 2026 to Jun 2029</p>
           </div>
-          <h3 className="text-2xl font-bold text-foreground mb-8">Training & Webinars</h3>
-          
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {otherCertifications.map((cert, index) => (
-              <m.div
+
+          <h3 className="text-2xl font-bold text-foreground mb-6">Training &amp; Webinars</h3>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {otherCertifications.map((cert) => (
+              <article
                 key={cert.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-                className="group bg-card rounded-2xl border border-border overflow-hidden hover:border-primary/30 transition-all shadow-sm hover:shadow-md cursor-pointer"
-                onClick={() => setSelectedImage(cert.image)}
+                className="group flex flex-col text-left bg-card rounded-2xl border border-border overflow-hidden transition-colors hover:border-primary/40"
               >
-                <div className="relative aspect-[4/3] bg-muted overflow-hidden">
+                <div className="relative w-full aspect-[4/3] bg-muted overflow-hidden">
                   <Image
                     src={cert.image}
                     alt={cert.title}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <div className="p-2 bg-white/10 rounded-full backdrop-blur-sm border border-white/20 text-white shadow-lg">
-                        <ZoomIn className="w-6 h-6" />
-                    </div>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedImage(cert.image)}
+                    aria-label={`View full certificate: ${cert.title}`}
+                    className="absolute bottom-2.5 right-2.5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-background/90 border border-border text-foreground transition-colors hover:border-primary/50 hover:text-primary active:scale-95 cursor-pointer"
+                  >
+                    <ZoomIn className="w-4 h-4" aria-hidden="true" />
+                  </button>
                 </div>
-                <div className="p-5">
-                  <h4 className="text-base font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-2">
+                <div className="flex flex-1 flex-col p-5 w-full">
+                  <h4 className="text-base font-bold text-foreground mb-3">
                     {cert.title}
                   </h4>
-                  <div className="flex items-center justify-between mt-auto pt-2">
+                  <div className="flex items-center justify-between gap-2 mt-auto pt-2 border-t border-border/60">
                     <span className="text-xs font-medium text-muted-foreground">{cert.issuer}</span>
-                    <span className="text-xs text-muted-foreground bg-secondary px-2 py-1 rounded-md">{cert.date}</span>
+                    <span className="text-xs text-muted-foreground bg-secondary px-2 py-1 rounded-lg">{cert.date}</span>
                   </div>
                 </div>
-              </m.div>
+              </article>
             ))}
           </div>
-        </m.div>
+        </div>
       </div>
 
-      {/* ---- MODAL POP-UP ---- */}
+      {/* Modal Pop-up */}
       <AnimatePresence>
         {selectedImage && (
           <m.div
@@ -228,32 +199,35 @@ export function Certifications() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 md:p-10 backdrop-blur-sm cursor-zoom-out"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-background/90 p-4 md:p-10 cursor-zoom-out"
           >
             <m.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              role="dialog"
+              aria-label="Certificate full view"
+              initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative max-w-7xl max-h-[90vh] bg-card rounded-xl overflow-hidden shadow-2xl border border-border"
-              onClick={(e) => e.stopPropagation()} // Supaya klik gambar tidak menutup modal
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="relative max-w-5xl max-h-[90dvh] bg-card rounded-2xl overflow-hidden border border-border"
+              onClick={(e) => e.stopPropagation()}
             >
               <button
+                type="button"
                 onClick={() => setSelectedImage(null)}
-                className="absolute top-4 right-4 z-10 p-2 bg-black/50 text-white rounded-full hover:bg-black/80 transition-colors backdrop-blur-sm border border-white/10"
+                className="absolute top-3 right-3 z-10 flex h-11 w-11 items-center justify-center rounded-xl bg-background/90 text-foreground border border-border transition-colors hover:bg-secondary active:scale-95"
                 aria-label="Close modal"
               >
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
 
               <div className="relative w-full h-full flex items-center justify-center p-2 bg-muted/20">
                 <Image
                   src={selectedImage}
-                  alt="Sertifikat Full View"
+                  alt="Certificate full view"
                   width={1600}
                   height={1200}
-                  sizes="(max-width: 768px) 100vw, 1280px"
-                  className="object-contain max-w-full max-h-[85vh] rounded-lg"
+                  sizes="(max-width: 768px) 100vw, 1024px"
+                  className="object-contain max-w-full max-h-[84dvh] rounded-lg"
                   quality={90}
                   priority
                 />

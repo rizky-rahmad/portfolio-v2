@@ -41,9 +41,31 @@ export function PosShell({
   onNav: (m: PosModule) => void;
   children: ReactNode;
 }) {
+  const activeModules = NAV.flatMap((g) => g.items).filter(
+    (it): it is { id: PosModule; label: string } => it.id !== null
+  );
+
   return (
     <div className="pos">
       <div className="pos-shell">
+        {/* Compact horizontal module bar on mobile/tablet so dashboard stays above the fold */}
+        <nav className="pos-mobile-nav" aria-label="PeopleOS modules (mobile)">
+          <span className="pos-mobile-brand" aria-hidden="true">
+            <span className="mark">P</span>
+          </span>
+          {activeModules.map((it) => (
+            <button
+              key={it.id}
+              type="button"
+              className={cn("pos-mobile-tab", active === it.id && "on")}
+              aria-current={active === it.id ? "page" : undefined}
+              onClick={() => onNav(it.id)}
+            >
+              {it.label}
+            </button>
+          ))}
+        </nav>
+
         <nav className="pos-side" aria-label="PeopleOS modules">
           <div className="pos-side-brand">
             <span className="mark">P</span> PeopleOS

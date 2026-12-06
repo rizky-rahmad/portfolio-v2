@@ -26,8 +26,8 @@ export function ChannelflowClient() {
   return (
     <main className={`${jbMono.variable} ${mont.variable}`}>
       <DemoShell
-        title="Channelflow — Omnichannel AI Agent"
-        description="WhatsApp, Instagram and Email in one inbox. The AI agent drafts replies for staff to approve, completes bookings, and hands sensitive chats to a human. The Voice tab is a live call with the agent over Gemini — mic required."
+        title="Channelflow"
+        description="Omnichannel AI inbox, booking wizard, staff board, and live voice agent."
         tabs={tabs}
         active={active}
         onTab={setActive}

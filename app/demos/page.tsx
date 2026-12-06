@@ -1,139 +1,155 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, ExternalLink, MessagesSquare, Users, LayoutTemplate, Sparkles, MoonStar, ClipboardList } from "lucide-react";
-import { Navbar } from "@/components/portfolio/navbar";
+import type { Metadata } from "next"
+import Link from "next/link"
+import { ArrowLeft, ArrowRight, ExternalLink, MessagesSquare, Users, LayoutTemplate, Sparkles, MoonStar, ClipboardList } from "lucide-react"
+import { Navbar } from "@/components/portfolio/navbar"
+import { Footer } from "@/components/portfolio/footer"
 
 export const metadata: Metadata = {
   title: "Interactive Demos | Rahmad Rizki",
   description:
-    "Playable mock prototypes of shipped projects: Channelflow omnichannel AI agent, PeopleOS HR platform, and Unicorn CMS page builder — plus live links to deployed projects.",
-};
+    "Playable mock prototypes of shipped projects: Channelflow, PeopleOS, and Unicorn CMS, plus live links to deployed projects.",
+}
 
 const demos = [
   {
     slug: "channelflow",
     icon: MessagesSquare,
-    title: "Channelflow — Omnichannel AI Agent",
-    description:
-      "One inbox for WhatsApp, Instagram and Email where an AI agent drafts replies, completes bookings, and hands sensitive chats to a human — plus the staff mobile board and a voice call preview.",
-    tries: ["AI inbox reply", "Booking wizard", "Mobile board", "Voice call"],
+    title: "Channelflow",
+    description: "Omnichannel AI inbox, booking wizard, staff board, and live voice agent.",
+    tries: ["AI inbox", "Booking", "Mobile board", "Voice"],
   },
   {
     slug: "peopleos",
     icon: Users,
-    title: "PeopleOS — HR Platform",
-    description:
-      "Leave requests flowing through leader then People & Culture approval, the weekly shift schedule with GPS clock-in, and a hiring candidate board.",
-    tries: ["Leave approval", "Clock-in", "Hiring board"],
+    title: "PeopleOS",
+    description: "HR dashboard, two-step leave approvals, GPS clock-in, and hiring board.",
+    tries: ["Leave approval", "Clock-in", "Hiring"],
   },
   {
     slug: "unicorn-cms",
     icon: LayoutTemplate,
-    title: "Unicorn CMS — Page Builder",
-    description:
-      "A mini page builder: add blocks to a canvas, switch Desktop / Tablet / Mobile layouts, and restore an older version from history.",
-    tries: ["Add blocks", "Device preview", "Version restore"],
+    title: "Unicorn CMS",
+    description: "Visual page builder with device layouts, drag reorder, and version history.",
+    tries: ["Add blocks", "Device preview", "Undo/Redo"],
   },
-];
+]
 
-// Projects with a real deployed site instead of an in-browser mock.
-// Copy matches components/portfolio/projects.tsx — external links open in a new tab.
 const liveSites = [
   {
     href: "https://apply-mate-ai-nine.vercel.app",
     icon: Sparkles,
     title: "ApplyMate AI",
-    description:
-      "Turns a résumé and a job posting into a match score, the skills that line up and the ones missing, and a tailored cover letter — grounded only in the candidate's real experience.",
+    description: "Matches a résumé against a job posting with a tailored cover letter.",
   },
   {
     href: "https://barakah-qurban.vercel.app",
     icon: MoonStar,
-    title: "Barakah Qurban — Premium Landing Page",
-    description:
-      "Modern landing page for a Qurban cattle provider. Features smooth reveal-on-scroll animations, an elegant glassmorphism design, and a fully responsive interface.",
+    title: "Barakah Qurban",
+    description: "Responsive landing page for a Qurban cattle provider.",
   },
   {
     href: "https://sikemasbpsdm.web.id",
     icon: ClipboardList,
-    title: "SIKEMAS - Complaint Management System",
-    description:
-      "Managed platform for BPSDM Aceh with multi-role RBAC, audit logs, and automated ticket dispatching. A comprehensive system for handling institutional complaints efficiently.",
+    title: "SIKEMAS",
+    description: "Complaint management platform with ticket tracking, RBAC, and analytics.",
   },
-];
+]
 
 export default function DemosPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-24 sm:py-28">
+    <>
       <Navbar />
-      <p className="text-primary text-sm font-semibold tracking-wider uppercase">Prototypes</p>
-      <h1 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
-        Interactive demos
-      </h1>
-      <p className="mt-4 text-muted-foreground text-lg max-w-2xl text-pretty">
-        Playable mock versions of production projects. Fictional data — everything runs
-        locally in your browser, no account needed.
-      </p>
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 pb-12 sm:pt-26 sm:pb-16">
+        <Link
+          href="/#projects"
+          className="inline-flex min-h-10 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Back to portfolio</span>
+        </Link>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {demos.map((demo) => (
-          <Link
-            key={demo.slug}
-            href={`/demos/${demo.slug}`}
-            className="group rounded-2xl bg-card border border-border p-6 hover:border-primary/40 transition-colors flex flex-col"
-          >
-            <demo.icon className="w-8 h-8 text-primary" />
-            <h2 className="mt-4 text-xl font-bold text-foreground">{demo.title}</h2>
-            <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">
-              {demo.description}
-            </p>
-            <p className="mt-4 text-xs text-muted-foreground">
-              Try: {demo.tries.join(" · ")}
-            </p>
-            <span className="mt-4 inline-flex items-center gap-2 text-primary font-medium text-sm">
-              Open demo
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </span>
-          </Link>
-        ))}
-      </div>
+        <h1 className="mt-1 text-2xl sm:text-4xl font-bold text-foreground text-balance">
+          Interactive demos
+        </h1>
+        <p className="mt-1.5 text-muted-foreground text-sm sm:text-base max-w-xl text-pretty">
+          Playable browser prototypes with fictional data, no account needed.
+        </p>
 
-      <h2 className="mt-16 text-2xl sm:text-3xl font-bold text-foreground text-balance">
-        Live sites
-      </h2>
-      <p className="mt-3 text-muted-foreground max-w-2xl text-pretty">
-        Deployed projects you can visit directly — real apps with real backends,
-        opening in a new tab.
-      </p>
+        <section className="mt-6 sm:mt-8" aria-labelledby="prototypes-heading">
+          <h2 id="prototypes-heading" className="text-lg sm:text-2xl font-bold text-foreground text-balance">
+            Playable prototypes
+          </h2>
+          <div className="mt-3 sm:mt-4 grid gap-4 md:grid-cols-3">
+            {demos.map((demo) => (
+              <Link
+                key={demo.slug}
+                href={`/demos/${demo.slug}`}
+                className="group rounded-2xl bg-card border border-border p-4 sm:p-5 hover:border-primary/40 transition-colors flex flex-col"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                    <demo.icon className="w-4 h-4 text-primary" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base sm:text-lg font-bold text-foreground leading-snug">
+                    {demo.title}
+                  </h3>
+                </div>
+                <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed flex-1">
+                  {demo.description}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {demo.tries.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-lg bg-secondary px-2 py-0.5 text-xs text-secondary-foreground"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+                <span className="mt-3 inline-flex min-h-10 items-center gap-1.5 text-primary font-semibold text-sm">
+                  <span>Open demo</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-3">
-        {liveSites.map((site) => (
-          <a
-            key={site.href}
-            href={site.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group rounded-2xl bg-card border border-border p-6 hover:border-primary/40 transition-colors flex flex-col"
-          >
-            <site.icon className="w-8 h-8 text-primary" />
-            <h3 className="mt-4 text-xl font-bold text-foreground">{site.title}</h3>
-            <p className="mt-2 text-sm text-muted-foreground leading-relaxed flex-1">
-              {site.description}
-            </p>
-            <span className="mt-4 inline-flex items-center gap-2 text-primary font-medium text-sm">
-              Visit live site
-              <ExternalLink className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
-          </a>
-        ))}
-      </div>
-
-      <Link
-        href="/#projects"
-        className="mt-10 inline-block text-sm text-muted-foreground hover:text-foreground transition-colors"
-      >
-        ← Back to portfolio
-      </Link>
-    </main>
-  );
+        <section className="mt-10 sm:mt-12" aria-labelledby="live-sites-heading">
+          <h2 id="live-sites-heading" className="text-lg sm:text-2xl font-bold text-foreground text-balance">
+            Live sites
+          </h2>
+          <div className="mt-3 sm:mt-4 grid gap-4 md:grid-cols-3">
+            {liveSites.map((site) => (
+              <a
+                key={site.href}
+                href={site.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-2xl bg-card border border-border p-4 sm:p-5 hover:border-primary/40 transition-colors flex flex-col"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                    <site.icon className="w-4 h-4 text-primary" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base sm:text-lg font-bold text-foreground leading-snug">
+                    {site.title}
+                  </h3>
+                </div>
+                <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed flex-1">
+                  {site.description}
+                </p>
+                <span className="mt-3 inline-flex min-h-10 items-center gap-1.5 text-primary font-semibold text-sm">
+                  <span>Visit live site</span>
+                  <ExternalLink className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  )
 }

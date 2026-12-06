@@ -1,25 +1,21 @@
-"use client";
+"use client"
 
-import { m } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { ExternalLink, Github, Layers, FlaskConical } from "lucide-react";
-import Image from "next/image";
+import { useState } from "react"
+import { ExternalLink, Github, Layers, FlaskConical, ChevronDown, ChevronUp } from "lucide-react"
+import Image from "next/image"
 
-// Tambahan Tipe Data untuk memperbaiki error TypeScript
 type FeaturedProject = {
-  title: string;
-  description: string;
-  image: string;
-  liveUrl?: string;
-  githubUrl?: string;
-  demoUrl?: string;
-  stack: string[];
-  featured: boolean;
-  label?: string;
-};
+  title: string
+  description: string
+  image: string
+  liveUrl?: string
+  githubUrl?: string
+  demoUrl?: string
+  stack: string[]
+  featured: boolean
+  label?: string
+}
 
-// Terapkan tipe data ke array
 const featuredProjects: FeaturedProject[] = [
   {
     title: "Channelflow — Omnichannel AI Agent",
@@ -29,7 +25,7 @@ const featuredProjects: FeaturedProject[] = [
     demoUrl: "/demos/channelflow",
     stack: ["Next.js", "Hono", "Mastra", "BullMQ", "PostgreSQL", "Drizzle", "Expo", "LiveKit"],
     featured: true,
-    label: "Team Project · PT Unicorn",
+    label: "Team Project, PT Unicorn",
   },
   {
     title: "PeopleOS — HR Platform",
@@ -39,7 +35,7 @@ const featuredProjects: FeaturedProject[] = [
     demoUrl: "/demos/peopleos",
     stack: ["React", "Express", "PostgreSQL", "Drizzle", "React Native (Expo)"],
     featured: true,
-    label: "Team Project · PT Unicorn",
+    label: "Team Project, PT Unicorn",
   },
   {
     title: "Unicorn CMS — Multi-brand Website Builder",
@@ -49,7 +45,7 @@ const featuredProjects: FeaturedProject[] = [
     demoUrl: "/demos/unicorn-cms",
     stack: ["Next.js", "Hono", "PostgreSQL", "Drizzle", "Tiptap", "Playwright"],
     featured: true,
-    label: "Team Project · PT Unicorn",
+    label: "Team Project, PT Unicorn",
   },
   {
     title: "Portfolio with AI Assistant",
@@ -113,178 +109,186 @@ const featuredProjects: FeaturedProject[] = [
     ],
     featured: true,
   },
-];
+]
+
+const LONG_DESCRIPTION_THRESHOLD = 240
 
 export function Projects() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [expandedDescriptions, setExpandedDescriptions] = useState<Record<string, boolean>>({})
+
+  const toggleDescription = (title: string) => {
+    setExpandedDescriptions((prev) => ({ ...prev, [title]: !prev[title] }))
+  }
 
   return (
-    <section
-      id="projects"
-      className="py-20 sm:py-32 relative overflow-hidden bg-secondary/20"
-    >
-      {/* Background decoration */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/4 right-0 w-150 h-150 bg-primary/3 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 left-0 w-150 h-150 bg-primary/3 rounded-full blur-3xl" />
-      </div>
-
-      <div ref={ref} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-16 sm:py-28 relative bg-background">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="text-primary text-sm font-semibold tracking-wider uppercase">
-            Portfolio
-          </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
             Featured Projects
           </h2>
-          <p className="mt-4 text-muted-foreground text-lg max-w-2xl mx-auto text-pretty">
-            A selection of production-ready projects showcasing full-stack
-            development expertise and real-world problem solving.
+          <p className="mt-4 text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto text-pretty">
+            A selection of production-ready projects showcasing full-stack development expertise and real-world problem solving.
           </p>
-        </m.div>
+        </div>
 
         {/* Featured Projects */}
-        <div className="space-y-8 mb-20">
+        <div className="space-y-12 sm:space-y-16">
           {featuredProjects
             .filter((p) => p.featured)
-            .map((project, index) => (
-              <m.div
-                key={project.title}
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.2 + index * 0.2 }}
-                className={`grid lg:grid-cols-2 gap-8 items-center ${
-                  index % 2 === 1 ? "lg:flex-row-reverse" : ""
-                }`}
-              >
-                {/* Project Image */}
-                <div
-                  className={`relative group ${index % 2 === 1 ? "lg:order-2" : ""}`}
-                >
-                  <div className="relative aspect-video rounded-2xl overflow-hidden bg-card border border-border">
-                    <Image
-                      src={project.image}
-                      alt={`Screenshot of ${project.title}`}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-linear-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            .map((project, index) => {
+              const isLong = project.description.length > LONG_DESCRIPTION_THRESHOLD
+              const isExpanded = Boolean(expandedDescriptions[project.title])
 
-                    {/* Overlay links */}
-                    <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      {project.demoUrl && (
-                        <a
-                          href={project.demoUrl}
-                          aria-label={`Try the ${project.title} interactive demo`}
-                          className="p-3 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-                        >
-                          <FlaskConical className="w-5 h-5" />
-                        </a>
-                      )}
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Open the ${project.title} website`}
-                          className="p-3 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
-                        >
-                          <ExternalLink className="w-5 h-5" />
-                        </a>
-                      )}
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`View the ${project.title} source on GitHub`}
-                          className="p-3 rounded-full bg-card text-foreground hover:bg-secondary transition-colors"
-                        >
-                          <Github className="w-5 h-5" />
-                        </a>
-                      )}
+              return (
+                <article
+                  key={project.title}
+                  className="grid lg:grid-cols-2 gap-6 sm:gap-8 items-center"
+                >
+                  {/* Project Image */}
+                  <div className={`relative group ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+                    <div className="relative aspect-video rounded-2xl overflow-hidden bg-card border border-border transition-colors group-hover:border-primary/40">
+                      <Image
+                        src={project.image}
+                        alt={`Screenshot of ${project.title}`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden lg:block" />
+
+                      {/* Desktop hover quick-action overlay (no nested bg-card) */}
+                      <div className="absolute inset-0 hidden lg:flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        {project.demoUrl && (
+                          <a
+                            href={project.demoUrl}
+                            aria-label={`Try the ${project.title} interactive demo`}
+                            className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90"
+                          >
+                            <FlaskConical className="w-5 h-5" aria-hidden="true" />
+                          </a>
+                        )}
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Open the ${project.title} website`}
+                            className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90"
+                          >
+                            <ExternalLink className="w-5 h-5" aria-hidden="true" />
+                          </a>
+                        )}
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`View the ${project.title} source on GitHub`}
+                            className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-secondary-foreground border border-border transition-colors hover:bg-secondary/80"
+                          >
+                            <Github className="w-5 h-5" aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
 
-                  {/* Decorative elements */}
-                  <div className="absolute -inset-2 bg-primary/10 rounded-2xl -z-10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                </div>
-
-                {/* Project Info */}
-                <div className={index % 2 === 1 ? "lg:order-1" : ""}>
-                  <div className="flex items-center gap-2 mb-4">
-                    <Layers className="w-5 h-5 text-primary" />
-                    <span className="text-primary text-sm font-medium">
-                      {project.label ?? "Featured Project"}
-                    </span>
-                  </div>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
-                    {project.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed mb-6">
-                    {project.description}
-                  </p>
-
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1.5 text-sm rounded-lg bg-card border border-border text-foreground hover:border-primary/30 transition-colors"
-                      >
-                        {tech}
+                  {/* Project Info */}
+                  <div className={index % 2 === 1 ? "lg:order-1" : ""}>
+                    <div className="flex items-center gap-2 mb-3">
+                      <Layers className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                      <span className="text-primary text-sm font-medium">
+                        {project.label ?? "Featured project"}
                       </span>
-                    ))}
-                  </div>
+                    </div>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">
+                      {project.title}
+                    </h3>
+                    <p
+                      className={`text-muted-foreground leading-relaxed mb-3 ${
+                        isLong && !isExpanded ? "line-clamp-4 sm:line-clamp-none" : ""
+                      }`}
+                    >
+                      {project.description}
+                    </p>
 
-                  {/* Links */}
-                  <div className="flex items-center gap-4 flex-wrap">
-                    {project.demoUrl && (
-                      <a
-                        href={project.demoUrl}
-                        className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
+                    {isLong && (
+                      <button
+                        type="button"
+                        onClick={() => toggleDescription(project.title)}
+                        aria-expanded={isExpanded}
+                        className="mb-4 inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-primary transition-colors hover:underline sm:hidden"
                       >
-                        <FlaskConical className="w-4 h-4" />
-                        <span>Interactive Demo</span>
-                      </a>
+                        {isExpanded ? (
+                          <>
+                            <span>Show less</span>
+                            <ChevronUp className="w-4 h-4" aria-hidden="true" />
+                          </>
+                        ) : (
+                          <>
+                            <span>Read full overview</span>
+                            <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                          </>
+                        )}
+                      </button>
                     )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
-                      >
-                        <span>Live Demo</span>
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
-                    )}
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-                      >
-                        <Github className="w-4 h-4" />
-                        <span>Source Code</span>
-                      </a>
+
+                    {/* Tech Stack */}
+                    <div className="flex flex-wrap gap-2 mb-5">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-3 py-1.5 text-xs sm:text-sm rounded-lg bg-card border border-border text-foreground"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Action Links (consistent 44px touch targets) */}
+                    {(project.demoUrl || project.liveUrl || project.githubUrl) && (
+                      <div className="flex items-center gap-3 flex-wrap">
+                        {project.demoUrl && (
+                          <a
+                            href={project.demoUrl}
+                            className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]"
+                          >
+                            <FlaskConical className="w-4 h-4 shrink-0" aria-hidden="true" />
+                            <span>Interactive Demo</span>
+                          </a>
+                        )}
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]"
+                          >
+                            <span>Live Demo</span>
+                            <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          </a>
+                        )}
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-border bg-secondary px-4 text-sm font-medium text-secondary-foreground transition-colors hover:border-primary/40 hover:text-primary active:scale-[0.98]"
+                          >
+                            <Github className="w-4 h-4 shrink-0" aria-hidden="true" />
+                            <span>Source Code</span>
+                          </a>
+                        )}
+                      </div>
                     )}
                   </div>
-                </div>
-              </m.div>
-            ))}
+                </article>
+              )
+            })}
         </div>
-
       </div>
     </section>
-  );
+  )
 }

@@ -73,6 +73,7 @@
   border-radius: 9999px;
   background: var(--bk-600);
   color: #fff;
+  min-height: 44px;
   padding: 0.625rem 1.5rem;
   font-size: 15px;
   font-weight: 600;
@@ -89,6 +90,7 @@
   background: #fff;
   color: var(--bk-700);
   border: 1px solid var(--bk-300);
+  min-height: 44px;
   padding: 0.625rem 1.5rem;
   font-size: 15px;
   font-weight: 600;
