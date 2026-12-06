@@ -2,24 +2,71 @@
 
 import { useState, useEffect } from "react"
 import { m, AnimatePresence } from "framer-motion"
-import { Menu, X, MessageCircleQuestion } from "lucide-react"
+import { Menu, X, MessageCircleQuestion, Globe } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useLanguage } from "@/components/language-provider"
+import type { Locale } from "@/lib/i18n"
 
-const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#education", label: "Education" },
-  { href: "#experience", label: "Experience" },
-  { href: "#certifications", label: "Certifications" },
-  { href: "#projects", label: "Projects" },
-  { href: "/demos", label: "Demos" },
-  { href: "#contact", label: "Contact" },
-]
+const NAV_HREFS = [
+  { href: "#about", key: "about" },
+  { href: "#education", key: "education" },
+  { href: "#experience", key: "experience" },
+  { href: "#certifications", key: "certifications" },
+  { href: "#projects", key: "projects" },
+  { href: "/demos", key: "demos" },
+  { href: "#contact", key: "contact" },
+] as const
+
+function LanguageToggle({
+  locale,
+  onSelect,
+  ariaLabel,
+}: {
+  locale: Locale
+  onSelect: (next: Locale) => void
+  ariaLabel: string
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className="inline-flex h-11 items-center rounded-xl border border-border bg-secondary/70 p-1"
+    >
+      <Globe className="ml-1.5 mr-1 hidden h-3.5 w-3.5 text-muted-foreground sm:block" aria-hidden="true" />
+      {(["en", "id"] as const).map((code) => {
+        const active = locale === code
+        return (
+          <button
+            key={code}
+            type="button"
+            onClick={() => onSelect(code)}
+            aria-pressed={active}
+            className={cn(
+              "inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-xs font-semibold uppercase tracking-wide transition-colors cursor-pointer",
+              active
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            {code}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
 
 export function Navbar() {
+  const { locale, setLocale, t } = useLanguage()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("")
   const [isDemosPage, setIsDemosPage] = useState(false)
+
+  const navLinks = NAV_HREFS.map((item) => ({
+    href: item.href,
+    label: t.nav[item.key],
+  }))
 
   useEffect(() => {
     setIsDemosPage(window.location.pathname.startsWith("/demos"))
@@ -30,7 +77,7 @@ export function Navbar() {
       setIsScrolled(window.scrollY > 50)
 
       const scrollPosition = window.scrollY + 100
-      const sections = navLinks.map((link) => link.href.substring(1))
+      const sections = NAV_HREFS.map((link) => link.href.substring(1))
 
       for (const section of sections.reverse()) {
         const element = document.getElementById(section)
@@ -157,8 +204,13 @@ export function Navbar() {
               ))}
             </div>
 
-            {/* Desktop CTA Button */}
-            <div className="hidden lg:block">
+            {/* Desktop Actions: Language Switcher + CTA Button */}
+            <div className="hidden lg:flex items-center gap-2.5">
+              <LanguageToggle
+                locale={locale}
+                onSelect={setLocale}
+                ariaLabel={t.nav.switchLanguage}
+              />
               <a
                 href="#contact"
                 onClick={(e) => {
@@ -167,20 +219,27 @@ export function Navbar() {
                 }}
                 className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]"
               >
-                {"Let’s Talk"}
+                {t.nav.cta}
               </a>
             </div>
 
-            {/* Mobile / Tablet Menu Button (shows below lg so tablet nav never wraps) */}
-            <button
-              type="button"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="flex h-11 w-11 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-secondary hover:text-primary active:scale-95 lg:hidden"
-              aria-label="Toggle menu"
-              aria-expanded={isMobileMenuOpen}
-            >
-              {isMobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
-            </button>
+            {/* Mobile / Tablet Actions: Language Switcher + Menu Button */}
+            <div className="flex items-center gap-2 lg:hidden">
+              <LanguageToggle
+                locale={locale}
+                onSelect={setLocale}
+                ariaLabel={t.nav.switchLanguage}
+              />
+              <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-secondary hover:text-primary active:scale-95"
+                aria-label={t.nav.openMenu}
+                aria-expanded={isMobileMenuOpen}
+              >
+                {isMobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+              </button>
+            </div>
           </div>
         </nav>
       </m.header>
@@ -207,7 +266,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex h-11 w-11 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-secondary hover:text-primary active:scale-95"
-                aria-label="Close menu"
+                aria-label={t.nav.closeMenu}
               >
                 <X size={24} aria-hidden="true" />
               </button>
@@ -244,7 +303,7 @@ export function Navbar() {
                     className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]"
                   >
                     <MessageCircleQuestion className="h-5 w-5" aria-hidden="true" />
-                    Ask My AI
+                    {t.nav.askAi}
                   </button>
                   <a
                     href="#contact"
@@ -254,7 +313,7 @@ export function Navbar() {
                     }}
                     className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-border bg-secondary px-5 text-base font-semibold text-secondary-foreground transition-colors hover:bg-secondary/80 active:scale-[0.98]"
                   >
-                    {"Let’s Talk"}
+                    {t.nav.cta}
                   </a>
                 </div>
               </div>

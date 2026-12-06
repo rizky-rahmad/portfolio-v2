@@ -4,6 +4,7 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import { DemoShell } from "@/components/demos/demo-shell";
 import { PosShell, type PosModule } from "@/components/demos/peopleos/shell-demo";
+import { useLanguage } from "@/components/language-provider";
 
 const DashboardDemo = dynamic(
   () => import("@/components/demos/peopleos/dashboard-demo").then((m) => m.DashboardDemo),
@@ -23,13 +24,14 @@ const HiringDemo = dynamic(
 );
 
 export function PeopleOsClient() {
+  const { t } = useLanguage();
   const [active, setActive] = useState<PosModule>("dashboard");
 
   return (
     <main>
       <DemoShell
         title="PeopleOS"
-        description="HR overview, two-step leave approvals, shift clock-in, and hiring pipeline."
+        description={t.demos.peopleos.shellDescription}
       >
         <PosShell active={active} onNav={setActive}>
           {active === "dashboard" && <DashboardDemo />}

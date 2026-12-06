@@ -4,6 +4,7 @@ import Link from "next/link"
 import { ArrowLeft, ArrowUp, FlaskConical } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Navbar } from "@/components/portfolio/navbar"
+import { useLanguage } from "@/components/language-provider"
 
 export type DemoTab = { id: string; label: string }
 
@@ -22,6 +23,7 @@ export function DemoShell({
   onTab?: (id: string) => void
   children: React.ReactNode
 }) {
+  const { t } = useLanguage()
   return (
     <>
       <Navbar />
@@ -32,11 +34,11 @@ export function DemoShell({
             className="inline-flex min-h-10 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>All demos</span>
+            <span>{t.demos.allDemos}</span>
           </Link>
           <span className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-card border border-border text-muted-foreground whitespace-nowrap">
             <FlaskConical className="w-3.5 h-3.5 text-primary shrink-0" aria-hidden="true" />
-            <span>Local mock</span>
+            <span>{t.demos.localMock}</span>
           </span>
         </div>
 
@@ -51,7 +53,7 @@ export function DemoShell({
           <div
             className="mt-3 sm:mt-5 -mx-4 px-4 sm:mx-0 sm:px-0 flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto pb-1"
             role="tablist"
-            aria-label={`${title} sections`}
+            aria-label={t.demos.sectionsAria(title)}
           >
             {tabs.map((tab) => (
               <button
@@ -81,19 +83,19 @@ export function DemoShell({
           <span className="truncate">© {new Date().getFullYear()} Rahmad Rizki</span>
           <div className="flex items-center gap-3 shrink-0">
             <Link href="/" className="py-1.5 hover:text-primary transition-colors">
-              Portfolio
+              {t.demos.footerPortfolio}
             </Link>
             <Link href="/demos" className="py-1.5 hover:text-primary transition-colors">
-              Demos
+              {t.demos.footerDemos}
             </Link>
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               className="inline-flex items-center gap-1 py-1.5 hover:text-primary transition-colors"
-              aria-label="Back to top"
+              aria-label={t.demos.backToTopAria}
             >
               <ArrowUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Top</span>
+              <span>{t.demos.footerTop}</span>
             </button>
           </div>
         </div>

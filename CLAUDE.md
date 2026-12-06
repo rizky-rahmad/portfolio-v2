@@ -33,22 +33,14 @@ Path alias: `@/*` → repo root.
   only; `:root` and `.dark` hold the same values.
 - `public/images/{projects,certificates}/` — section imagery.
 
-## Content lives in the components
+## Content & Multilingual Copy (`EN` / `ID`)
 
-There is no CMS and no data directory. Each section holds its own typed array at
-the top of the file — edit those to update the site:
+All portfolio copy (sections, navbar, footer, chatbot UI, and `/demos` shell) lives in a single typed dictionary at `lib/i18n.ts`, consumed via `useLanguage()` from `components/language-provider.tsx`:
 
-| What | Where |
-|---|---|
-| Skills, bio facts | `components/portfolio/about.tsx` — `skills`, `bioInfo` |
-| Degrees, hackathons | `components/portfolio/education.tsx` — `education`, `hackathons` |
-| Work history | `components/portfolio/experience.tsx` — `experiences` |
-| Certificates | `components/portfolio/certifications.tsx` — `featuredCertification`, `otherCertifications` |
-| Projects | `components/portfolio/projects.tsx` — `featuredProjects` |
-| Contact links | `components/portfolio/contact.tsx`, `footer.tsx` |
-
-Adding a project or certificate means adding the array entry **and** dropping the
-image into the matching `public/images/` folder.
+- **Client-side switcher (`EN | ID`):** Defaults to English on SSR and first load (zero hydration mismatch, preserves mobile LCP), persists manual selection in `localStorage` (`rizky-portfolio-lang`), and syncs `<html lang>` and `document.title`.
+- **Scope:** Portfolio sections (`components/portfolio/*`), AI chatbot (`ChatBotWidget.tsx` + `locale` forwarded to `/api/chat`), `/demos` index (`app/demos/demos-client.tsx`), and `DemoShell` chrome are bilingual. Internal mockup UI inside `/demos/channelflow`, `/demos/peopleos`, and `/demos/unicorn-cms` stays verbatim English from the production sources.
+- **Copy quality guard:** `lib/i18n.test.ts` checks EN/ID structural parity and guards against banned AI-tell phrases and em dashes.
+- Adding a project or certificate means updating both `en` and `id` entries in `lib/i18n.ts` **and** dropping the image into the matching `public/images/` folder.
 
 ## Conventions
 
@@ -148,10 +140,13 @@ Conventions that keep the mocks faithful and the homepage safe:
 - Mobile-first shell conventions (Hallmark polish): keep `max-w-7xl` container
   width consistent across `/` and `/demos/*`, `overflow-x: clip` on `html` and
   `body`, compact `DemoShell` headers/footer on mobile so demos appear above the
-  fold, `min-h-11` touch targets, and no `transition-all` or tracked-caps
-  section eyebrows. Hero's primary CTA ("Ask My AI") opens `ChatbotWidget` via
-  the `open-rizky-chatbot` window event; on mobile the chatbot opens as a
-  bottom sheet with `16px` input (no iOS zoom) and recruiter starter prompts.
+  fold, compact mobile homepage `Footer` (`~276px` on 390px, inline logo + social
+  icons, wrapped quick links, redundant contact column hidden on `< sm`, `pb-18`
+  mobile / `sm:pr-32` desktop clearance for the floating Chatbot FAB), `min-h-11`
+  touch targets, and no `transition-all` or tracked-caps section eyebrows. Hero's
+  primary CTA ("Ask My AI") opens `ChatbotWidget` via the `open-rizky-chatbot`
+  window event; on mobile the chatbot opens as a bottom sheet with `16px` input
+  (no iOS zoom) and recruiter starter prompts.
 
 Verification rule: after touching a demo, run `npm run build`, then with the
 dev server up run `npm run demo:audit` (`scripts/demo-audit.mjs`, needs
@@ -223,7 +218,7 @@ Cloudflare dashboard would make it 100 at the cost of losing analytics.
 
 ## Current focus
 
-Mobile-first UI/UX polish (Hallmark), interactive project demos (`app/demos/*`),
-live Gemini Voice Agent latency/KB quality, and performance/SEO. Always verify
-real end-to-end correctness (Playwright/live endpoints/PCM audio) alongside
-`npm run build` and `npm test` before pushing.
+Bilingual EN/ID portfolio copy (`lib/i18n.ts`), mobile-first UI/UX polish (Hallmark),
+interactive project demos (`app/demos/*`), live Gemini Voice Agent latency/KB quality,
+and performance/SEO. Always verify real end-to-end correctness (Playwright/live
+endpoints/PCM audio) alongside `npm run build` and `npm test` before pushing.

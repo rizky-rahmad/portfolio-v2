@@ -4,48 +4,14 @@ import { m } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef } from "react"
 import { GraduationCap, Calendar, MapPin, Award, Lightbulb } from "lucide-react"
-
-const education = [
-  {
-    degree: "Bachelor of Computer Science",
-    institution: "Bina Nusantara (BINUS) Online",
-    location: "Jakarta, Indonesia",
-    period: "Nov 2025 to Present",
-    description: "Top-up Program (D3 to S1). Expected Nov 2027.",
-    highlights: ["Top-up Program", "Expected Nov 2027"],
-    current: true,
-  },
-  {
-    degree: "Full-Stack Web Developer Bootcamp",
-    institution: "Udemy | Dr. Angela Yu",
-    location: "Online",
-    period: "Bootcamp",
-    description: "JavaScript (ES6), Node.js, Express, APIs, Git, PostgreSQL",
-    highlights: [],
-    current: false,
-  },
-  {
-    degree: "Diploma III in Informatics Management",
-    institution: "Syiah Kuala University",
-    location: "Banda Aceh, Indonesia",
-    period: "2016 to 2021",
-    description: "Focus on Data Structures, Algorithms, and Relational Database Systems (RDBMS).",
-    highlights: ["GPA: 3.18/4.00", "Data Structures", "Algorithms", "RDBMS"],
-    current: false,
-  },
-]
-
-const hackathons = [
-  {
-    title: "AI Innovation Hackathons",
-    description: "Actively participating in AI-driven Hackathons, focusing on building MVP solutions that integrate NLP for workflow optimization. Specialized in creating rapid prototypes with Dockerized microservices.",
-    skills: ["NLP Integration", "MVP Development", "Dockerized Microservices", "Rapid Prototyping"],
-  },
-]
+import { useLanguage } from "@/components/language-provider"
 
 export function Education() {
+  const { t } = useLanguage()
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-80px" })
+  const education = t.education.items
+  const hackathons = t.education.hackathons
 
   return (
     <section id="education" className="py-16 sm:py-28 relative bg-secondary/20">
@@ -53,10 +19,10 @@ export function Education() {
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
-            Academic Background
+            {t.education.heading}
           </h2>
           <p className="mt-4 text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto text-pretty">
-            Continuous learning and growth through formal education and hands-on hackathon experiences.
+            {t.education.subheading}
           </p>
         </div>
 
@@ -65,7 +31,7 @@ export function Education() {
           <div className="lg:col-span-2 space-y-6">
             <h3 className="flex items-center gap-3 text-xl font-bold text-foreground">
               <GraduationCap className="w-6 h-6 text-primary" aria-hidden="true" />
-              Education
+              {t.education.educationTitle}
             </h3>
 
             <div className="relative space-y-6">
@@ -73,7 +39,7 @@ export function Education() {
               <div className="absolute left-4 top-8 bottom-8 w-px bg-border hidden sm:block" aria-hidden="true" />
 
               {education.map((edu) => (
-                <div key={edu.degree} className="relative sm:pl-12">
+                <div key={edu.id} className="relative sm:pl-12">
                   {/* Timeline dot */}
                   <div className="absolute left-0 top-6 hidden sm:flex items-center justify-center" aria-hidden="true">
                     <div
@@ -101,7 +67,7 @@ export function Education() {
                         role="status"
                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-primary/10 text-primary text-xs font-medium mb-3"
                       >
-                        Currently Enrolled
+                        {t.education.currentlyEnrolled}
                       </span>
                     )}
 
@@ -147,12 +113,12 @@ export function Education() {
           <div className="space-y-6">
             <h3 className="flex items-center gap-3 text-xl font-bold text-foreground">
               <Lightbulb className="w-6 h-6 text-primary" aria-hidden="true" />
-              Inventions &amp; Hackathons
+              {t.education.hackathonsTitle}
             </h3>
 
             {hackathons.map((hackathon) => (
               <div
-                key={hackathon.title}
+                key={hackathon.id}
                 className="bg-card rounded-2xl border border-border p-5 sm:p-6 transition-colors hover:border-primary/30"
               >
                 <div className="flex items-start gap-4">
@@ -181,12 +147,12 @@ export function Education() {
 
             {/* Languages (uses transform scaleX, never animates width) */}
             <div className="bg-card rounded-2xl border border-border p-5 sm:p-6">
-              <h4 className="text-lg font-bold text-foreground mb-4">Languages</h4>
+              <h4 className="text-lg font-bold text-foreground mb-4">{t.education.languagesTitle}</h4>
               <div className="space-y-4">
                 <div>
                   <div className="flex justify-between mb-2">
-                    <span className="text-sm font-medium text-foreground">English</span>
-                    <span className="text-sm text-muted-foreground">Proficient</span>
+                    <span className="text-sm font-medium text-foreground">{t.education.languages.english}</span>
+                    <span className="text-sm text-muted-foreground">{t.education.languages.englishLevel}</span>
                   </div>
                   <div className="h-2 bg-secondary rounded-full overflow-hidden">
                     <m.div
@@ -199,8 +165,8 @@ export function Education() {
                 </div>
                 <div>
                   <div className="flex justify-between mb-2">
-                    <span className="text-sm font-medium text-foreground">Bahasa Indonesia</span>
-                    <span className="text-sm text-muted-foreground">Native</span>
+                    <span className="text-sm font-medium text-foreground">{t.education.languages.indonesian}</span>
+                    <span className="text-sm text-muted-foreground">{t.education.languages.indonesianLevel}</span>
                   </div>
                   <div className="h-2 bg-secondary rounded-full overflow-hidden">
                     <m.div

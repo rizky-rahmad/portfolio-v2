@@ -2,29 +2,10 @@
 
 import { useState } from "react"
 import { Mail, Phone, MapPin, Send, CheckCircle, Loader2 } from "lucide-react"
-
-const contactInfo = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: "rizky.business7@gmail.com",
-    href: "mailto:rizky.business7@gmail.com",
-  },
-  {
-    icon: Phone,
-    label: "WhatsApp",
-    value: "+62 823 6543 4655",
-    href: "https://wa.me/6282365434655",
-  },
-  {
-    icon: MapPin,
-    label: "Location",
-    value: "Ubud, Bali, Indonesia",
-    href: "https://maps.google.com/?q=Ubud+Bali",
-  },
-]
+import { useLanguage } from "@/components/language-provider"
 
 export function Contact() {
+  const { t } = useLanguage()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [formData, setFormData] = useState({
@@ -34,17 +15,42 @@ export function Contact() {
     message: "",
   })
 
+  const contactInfo = [
+    {
+      key: "email",
+      icon: Mail,
+      label: "Email",
+      value: "rizky.business7@gmail.com",
+      href: "mailto:rizky.business7@gmail.com",
+    },
+    {
+      key: "whatsapp",
+      icon: Phone,
+      label: "WhatsApp",
+      value: "+62 823 6543 4655",
+      href: "https://wa.me/6282365434655",
+    },
+    {
+      key: "location",
+      icon: MapPin,
+      label: t.contact.locationLabel,
+      value: "Ubud, Bali, Indonesia",
+      href: "https://maps.google.com/?q=Ubud+Bali",
+    },
+  ]
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
 
-    const waMessage = `*New Message from Portfolio*
+    const tpl = t.contact.waTemplate
+    const waMessage = `${tpl.header}
 
-*Name:* ${formData.name}
-*Email:* ${formData.email}
-*Subject:* ${formData.subject}
+*${tpl.name}:* ${formData.name}
+*${tpl.email}:* ${formData.email}
+*${tpl.subject}:* ${formData.subject}
 
-*Message:*
+*${tpl.message}:*
 ${formData.message}`
 
     const encodedMessage = encodeURIComponent(waMessage)
@@ -72,10 +78,10 @@ ${formData.message}`
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
-            {"Let’s Work Together"}
+            {t.contact.heading}
           </h2>
           <p className="mt-4 text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto text-pretty">
-            {"Have a project in mind or want to discuss opportunities? I’d love to hear from you."}
+            {t.contact.subheading}
           </p>
         </div>
 
@@ -83,16 +89,16 @@ ${formData.message}`
           {/* Contact Info */}
           <div>
             <h3 className="text-2xl font-bold text-foreground mb-4">
-              Contact Information
+              {t.contact.infoTitle}
             </h3>
             <p className="text-muted-foreground leading-relaxed mb-6">
-              Interested in full-time and international remote opportunities. Feel free to reach out through any of the following channels.
+              {t.contact.infoIntro}
             </p>
 
             <div className="space-y-3 mb-8">
               {contactInfo.map((info) => (
                 <a
-                  key={info.label}
+                  key={info.key}
                   href={info.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -112,9 +118,9 @@ ${formData.message}`
             </div>
 
             <div className="bg-card border border-primary/25 rounded-2xl p-5 sm:p-6">
-              <h4 className="font-semibold text-foreground mb-1.5">Direct channels</h4>
+              <h4 className="font-semibold text-foreground mb-1.5">{t.contact.directTitle}</h4>
               <p className="text-sm text-muted-foreground">
-                You can reach me by email or WhatsApp for interviews and role discussions.
+                {t.contact.directBody}
               </p>
             </div>
           </div>
@@ -123,7 +129,7 @@ ${formData.message}`
           <div>
             <div className="bg-card rounded-2xl border border-border p-5 sm:p-6">
               <h3 className="text-xl font-bold text-foreground mb-5">
-                Send a Message
+                {t.contact.formTitle}
               </h3>
 
               {isSubmitted ? (
@@ -131,9 +137,9 @@ ${formData.message}`
                   <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                     <CheckCircle className="w-7 h-7 text-primary" aria-hidden="true" />
                   </div>
-                  <h4 className="text-xl font-bold text-foreground mb-2">Opening WhatsApp!</h4>
+                  <h4 className="text-xl font-bold text-foreground mb-2">{t.contact.submittedTitle}</h4>
                   <p className="text-muted-foreground">
-                    Your message is ready. Complete sending it via WhatsApp.
+                    {t.contact.submittedBody}
                   </p>
                 </div>
               ) : (
@@ -141,7 +147,7 @@ ${formData.message}`
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-foreground mb-1.5">
-                        Name
+                        {t.contact.fields.name}
                       </label>
                       <input
                         type="text"
@@ -151,12 +157,12 @@ ${formData.message}`
                         onChange={handleChange}
                         required
                         className="h-12 w-full px-4 rounded-xl bg-secondary border border-[color:var(--input-border)] text-base text-foreground placeholder:text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:outline-primary"
-                        placeholder="Your name"
+                        placeholder={t.contact.fields.namePlaceholder}
                       />
                     </div>
                     <div>
                       <label htmlFor="email" className="block text-sm font-medium text-foreground mb-1.5">
-                        Email
+                        {t.contact.fields.email}
                       </label>
                       <input
                         type="email"
@@ -166,14 +172,14 @@ ${formData.message}`
                         onChange={handleChange}
                         required
                         className="h-12 w-full px-4 rounded-xl bg-secondary border border-[color:var(--input-border)] text-base text-foreground placeholder:text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:outline-primary"
-                        placeholder="name@company.com"
+                        placeholder={t.contact.fields.emailPlaceholder}
                       />
                     </div>
                   </div>
 
                   <div>
                     <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-1.5">
-                      Subject
+                      {t.contact.fields.subject}
                     </label>
                     <input
                       type="text"
@@ -183,13 +189,13 @@ ${formData.message}`
                       onChange={handleChange}
                       required
                       className="h-12 w-full px-4 rounded-xl bg-secondary border border-[color:var(--input-border)] text-base text-foreground placeholder:text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:outline-primary"
-                      placeholder="Role or project inquiry"
+                      placeholder={t.contact.fields.subjectPlaceholder}
                     />
                   </div>
 
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium text-foreground mb-1.5">
-                      Message
+                      {t.contact.fields.message}
                     </label>
                     <textarea
                       id="message"
@@ -199,7 +205,7 @@ ${formData.message}`
                       required
                       rows={5}
                       className="w-full px-4 py-3 rounded-xl bg-secondary border border-[color:var(--input-border)] text-base text-foreground placeholder:text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:outline-primary resize-none"
-                      placeholder="Share details about the role or project…"
+                      placeholder={t.contact.fields.messagePlaceholder}
                     />
                   </div>
 
@@ -211,12 +217,12 @@ ${formData.message}`
                     {isSubmitting ? (
                       <>
                         <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
-                        <span>Opening WhatsApp…</span>
+                        <span>{t.contact.submitting}</span>
                       </>
                     ) : (
                       <>
                         <Send className="w-5 h-5" aria-hidden="true" />
-                        <span>Send via WhatsApp</span>
+                        <span>{t.contact.submitCta}</span>
                       </>
                     )}
                   </button>

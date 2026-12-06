@@ -1,58 +1,65 @@
 "use client"
 
 import { MapPin, Phone, Mail, Calendar, Code2, Cpu, Database, Cloud } from "lucide-react"
-
-const skills = [
-  { category: "Product Delivery", icon: Code2, items: ["Requirements clarification", "user flows", "AI-assisted development with Claude Code", "functional testing", "release preparation"] },
-  { category: "AI Applications", icon: Cpu, items: ["LLM integration", "semantic search and embeddings", "retrieval-augmented generation (RAG)", "prompt design", "tool calling", "guardrails", "human handoff", "voice agents", "Mastra", "Gemini", "OpenRouter", "OpenAI Whisper", "LiveKit"] },
-  { category: "Web & Mobile", icon: Code2, items: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3", "React", "Next.js", "Tailwind CSS", "Vite", "React Native", "Expo", "responsive design", "over-the-air updates"] },
-  { category: "Back-End & Data", icon: Database, items: ["Node.js", "Hono", "Express", "NestJS", "REST APIs", "webhooks", "Socket.IO", "BullMQ", "PostgreSQL", "Drizzle ORM", "Prisma", "Redis", "Supabase", "JWT", "OAuth 2.0", "role-based access control"] },
-  { category: "Deployment & Testing", icon: Cloud, items: ["Docker", "Coolify", "Cloudflare", "Vercel", "GitHub Actions", "Git", "Vitest", "Playwright", "AI-assisted test creation and execution"] },
-  { category: "Design", icon: Code2, items: ["UI/UX fundamentals", "Figma", "Adobe Photoshop", "Adobe Illustrator"] },
-]
-
-const bioInfo = [
-  {
-    icon: MapPin,
-    label: "Location",
-    value: "Ubud, Bali, Indonesia",
-    href: "https://www.google.com/maps/search/Ubud+Bali+Indonesia",
-    isExternal: true,
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+62 823 6543 4655",
-    href: "https://wa.me/6282365434655",
-    isExternal: true,
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    value: "rizky.business7@gmail.com",
-    href: "mailto:rizky.business7@gmail.com",
-    isExternal: false,
-  },
-  {
-    icon: Calendar,
-    label: "Experience",
-    value: "3+ Years",
-    href: null,
-    isExternal: false,
-  },
-]
+import { useLanguage } from "@/components/language-provider"
 
 export function About() {
+  const { t } = useLanguage()
+
+  const skills = [
+    { key: "productDelivery", category: t.about.skillCategories.productDelivery, icon: Code2, items: t.about.skillItems.productDelivery },
+    { key: "aiApplications", category: t.about.skillCategories.aiApplications, icon: Cpu, items: t.about.skillItems.aiApplications },
+    { key: "webMobile", category: t.about.skillCategories.webMobile, icon: Code2, items: t.about.skillItems.webMobile },
+    { key: "backendData", category: t.about.skillCategories.backendData, icon: Database, items: t.about.skillItems.backendData },
+    { key: "deploymentTesting", category: t.about.skillCategories.deploymentTesting, icon: Cloud, items: t.about.skillItems.deploymentTesting },
+    { key: "design", category: t.about.skillCategories.design, icon: Code2, items: t.about.skillItems.design },
+  ]
+
+  const bioInfo = [
+    {
+      key: "location",
+      icon: MapPin,
+      label: t.about.bioLabels.location,
+      value: "Ubud, Bali, Indonesia",
+      href: "https://www.google.com/maps/search/Ubud+Bali+Indonesia",
+      isExternal: true,
+    },
+    {
+      key: "phone",
+      icon: Phone,
+      label: t.about.bioLabels.phone,
+      value: "+62 823 6543 4655",
+      href: "https://wa.me/6282365434655",
+      isExternal: true,
+    },
+    {
+      key: "email",
+      icon: Mail,
+      label: t.about.bioLabels.email,
+      value: "rizky.business7@gmail.com",
+      href: "mailto:rizky.business7@gmail.com",
+      isExternal: false,
+    },
+    {
+      key: "experience",
+      icon: Calendar,
+      label: t.about.bioLabels.experience,
+      value: t.about.experienceValue,
+      href: null,
+      isExternal: false,
+    },
+  ]
+
   return (
     <section id="about" className="py-16 sm:py-28 relative">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
-            Professional Summary
+            {t.about.heading}
           </h2>
           <p className="mt-4 text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto text-pretty">
-            Web, mobile, and AI applications for business workflows.
+            {t.about.subheading}
           </p>
         </div>
 
@@ -61,10 +68,10 @@ export function About() {
           <div className="space-y-6">
             <div className="bg-card rounded-2xl border border-border p-5 sm:p-6">
               <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-4">
-                About Rahmad
+                {t.about.cardTitle}
               </h3>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Full Stack Developer building web, mobile, and AI applications for business workflows. Works with users and stakeholders to define product flows, guide AI-assisted implementation with Claude Code, test solutions, and support releases. Experience includes messaging, booking, HR workflows, and website building. Interested in full-time and international remote opportunities, including forward deployed engineering.
+                {t.about.bio}
               </p>
 
               {/* Bio Info List (hairline rows, no card-inside-card) */}
@@ -86,7 +93,7 @@ export function About() {
 
                   return info.href ? (
                     <a
-                      key={info.label}
+                      key={info.key}
                       href={info.href}
                       target={info.isExternal ? "_blank" : undefined}
                       rel={info.isExternal ? "noopener noreferrer" : undefined}
@@ -96,7 +103,7 @@ export function About() {
                     </a>
                   ) : (
                     <div
-                      key={info.label}
+                      key={info.key}
                       className="flex min-h-12 items-center gap-3 py-2.5"
                     >
                       {inner}
@@ -108,7 +115,7 @@ export function About() {
 
             {/* Interests */}
             <div className="bg-card rounded-2xl border border-border p-5 sm:p-6">
-              <h3 className="text-lg font-bold text-foreground mb-4">Interests &amp; Future Goals</h3>
+              <h3 className="text-lg font-bold text-foreground mb-4">{t.about.interestsTitle}</h3>
               <div className="flex flex-wrap gap-2">
                 {["Machine Learning", "Computer Vision", "NLP", "Hackathons", "Java (Spring Boot)", "PHP (Laravel)"].map((interest) => (
                   <span
@@ -125,11 +132,11 @@ export function About() {
           {/* Skills Column */}
           <div className="space-y-4">
             <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
-              Technical Expertise
+              {t.about.expertiseTitle}
             </h3>
             {skills.map((skillGroup) => (
               <div
-                key={skillGroup.category}
+                key={skillGroup.key}
                 className="bg-card rounded-2xl border border-border p-5 sm:p-6 transition-colors hover:border-primary/30"
               >
                 <div className="flex items-center gap-3 mb-3">
@@ -153,7 +160,7 @@ export function About() {
 
             {/* Methodologies */}
             <div className="bg-card rounded-2xl border border-border p-5 sm:p-6">
-              <h4 className="font-semibold text-foreground mb-3">Methodologies</h4>
+              <h4 className="font-semibold text-foreground mb-3">{t.about.methodologiesTitle}</h4>
               <div className="flex flex-wrap gap-2">
                 {["Agile (Scrum)", "Waterfall", "SDLC", "Technical Support"].map((method) => (
                   <span

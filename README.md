@@ -87,7 +87,7 @@ rather than surfacing as an error.
 
 | Layer | Technology | Note |
 |---|---|---|
-| Framework | Next.js 16 (App Router) · React 19 · TypeScript | Path alias `@/*` → repo root |
+| Framework | Next.js 16 (App Router) · React 19 · TypeScript | Path alias `@/*` → repo root; client-side `EN`/`ID` switcher (`lib/i18n.ts`) |
 | UI | Tailwind CSS v4 · shadcn/ui · Framer Motion | `m`, never `motion` (see `components/lazy-motion-provider.tsx`) |
 | AI | Gemini over plain REST · Gemini Live for voice | Thinking disabled → replies in ~2s instead of ~6s |
 | Data | Upstash Redis | Rate limiting only; optional at runtime by design |

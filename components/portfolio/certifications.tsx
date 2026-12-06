@@ -4,41 +4,21 @@ import { m, AnimatePresence } from "framer-motion"
 import { useState, useEffect } from "react"
 import { Award, ExternalLink, Calendar, CheckCircle2, X, ZoomIn } from "lucide-react"
 import Image from "next/image"
+import { useLanguage } from "@/components/language-provider"
 
-const featuredCertification = {
-  title: "Microsoft Certified: Azure AI Fundamentals AI-900",
-  issuer: "Microsoft",
-  date: "Mar 2026",
-  description:
-    "Demonstrated foundational knowledge of machine learning (ML) and artificial intelligence (AI) concepts and related Microsoft Azure services.",
-  skills: ["Artificial Intelligence", "Machine Learning", "Azure Cognitive Services", "Computer Vision"],
+const FEATURED_CERT_MEDIA = {
   image: "/images/certificates/azure_ai900.jpg",
   credentialUrl: "https://www.credly.com/badges/eaf57898-688e-412f-a1c0-557491c336f5/linked_in_profile",
 }
 
-const otherCertifications = [
-  {
-    title: "AI Productivity and AI API Integration for Developers",
-    issuer: "Hacktiv8",
-    date: "2026",
-    image: "/images/certificates/gen-ai-hacktiv8.jpg",
-  },
-  {
-    title: "From Code to Cloud: Building and Deploying REST APIs with Google Cloud",
-    issuer: "Google Developer Group",
-    date: "2026",
-    image: "/images/certificates/Sertifikat_Tech_Talk_2.jpg",
-  },
-  {
-    title: "Fullstack Web Development Bootcamp",
-    issuer: "Udemy",
-    date: "2025",
-    image: "/images/certificates/sertifikat_udemy.jpg",
-  },
-]
-
 export function Certifications() {
+  const { t } = useLanguage()
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
+  const featuredCertification = {
+    ...t.certifications.featured,
+    ...FEATURED_CERT_MEDIA,
+  }
+  const otherCertifications = t.certifications.others
 
   useEffect(() => {
     if (!selectedImage) return
@@ -60,10 +40,10 @@ export function Certifications() {
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
-            Licenses &amp; Certifications
+            {t.certifications.heading}
           </h2>
           <p className="mt-4 text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto text-pretty">
-            Continuous learning and professional validations to stay ahead in the tech industry.
+            {t.certifications.subheading}
           </p>
         </div>
 
@@ -77,7 +57,7 @@ export function Certifications() {
                     <Award className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <span className="text-primary font-medium text-sm">
-                    Latest achievement
+                    {t.certifications.latestAchievement}
                   </span>
                 </div>
 
@@ -116,7 +96,7 @@ export function Certifications() {
                     rel="noopener noreferrer"
                     className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]"
                   >
-                    <span>Show Credential</span>
+                    <span>{t.certifications.showCredential}</span>
                     <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </a>
                 )}
@@ -126,7 +106,7 @@ export function Certifications() {
               <button
                 type="button"
                 onClick={() => setSelectedImage(featuredCertification.image)}
-                aria-label={`View full certificate: ${featuredCertification.title}`}
+                aria-label={t.certifications.viewFullCertificate(featuredCertification.title)}
                 className="order-1 md:order-2 relative block w-full aspect-[4/3] rounded-xl overflow-hidden border border-border bg-muted/30 group cursor-pointer text-left transition-colors hover:border-primary/40"
               >
                 <Image
@@ -148,15 +128,15 @@ export function Certifications() {
         <div>
           <div className="mb-8 rounded-2xl border border-border bg-card p-5 sm:p-6">
             <h3 className="font-semibold text-foreground">Memulai Pemrograman dengan Python</h3>
-            <p className="mt-1.5 text-sm text-muted-foreground">Dicoding Indonesia, Jun 2026 to Jun 2029</p>
+            <p className="mt-1.5 text-sm text-muted-foreground">{t.certifications.dicodingPeriod}</p>
           </div>
 
-          <h3 className="text-2xl font-bold text-foreground mb-6">Training &amp; Webinars</h3>
+          <h3 className="text-2xl font-bold text-foreground mb-6">{t.certifications.trainingHeading}</h3>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {otherCertifications.map((cert) => (
               <article
-                key={cert.title}
+                key={cert.id}
                 className="group flex flex-col text-left bg-card rounded-2xl border border-border overflow-hidden transition-colors hover:border-primary/40"
               >
                 <div className="relative w-full aspect-[4/3] bg-muted overflow-hidden">
@@ -170,7 +150,7 @@ export function Certifications() {
                   <button
                     type="button"
                     onClick={() => setSelectedImage(cert.image)}
-                    aria-label={`View full certificate: ${cert.title}`}
+                    aria-label={t.certifications.viewFullCertificate(cert.title)}
                     className="absolute bottom-2.5 right-2.5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-background/90 border border-border text-foreground transition-colors hover:border-primary/50 hover:text-primary active:scale-95 cursor-pointer"
                   >
                     <ZoomIn className="w-4 h-4" aria-hidden="true" />
@@ -203,7 +183,7 @@ export function Certifications() {
           >
             <m.div
               role="dialog"
-              aria-label="Certificate full view"
+              aria-label={t.certifications.certificateFullView}
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
@@ -215,7 +195,7 @@ export function Certifications() {
                 type="button"
                 onClick={() => setSelectedImage(null)}
                 className="absolute top-3 right-3 z-10 flex h-11 w-11 items-center justify-center rounded-xl bg-background/90 text-foreground border border-border transition-colors hover:bg-secondary active:scale-95"
-                aria-label="Close modal"
+                aria-label={t.certifications.closeModal}
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -223,7 +203,7 @@ export function Certifications() {
               <div className="relative w-full h-full flex items-center justify-center p-2 bg-muted/20">
                 <Image
                   src={selectedImage}
-                  alt="Certificate full view"
+                  alt={t.certifications.certificateFullView}
                   width={1600}
                   height={1200}
                   sizes="(max-width: 768px) 100vw, 1024px"

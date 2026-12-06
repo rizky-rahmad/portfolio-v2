@@ -14,25 +14,23 @@ import {
 import ReactMarkdown from "react-markdown";
 
 import {
-  GREETING,
   clearHistory as clearStoredHistory,
   loadHistory,
   saveHistory,
   type Message,
 } from "@/lib/chat-history";
-
-const STARTER_PROMPTS = [
-  "What AI systems has Rahmad built?",
-  "Summarize his impact at PT Unicorn",
-  "Is he open to remote roles?",
-];
+import { useLanguage } from "@/components/language-provider";
+import { COPY } from "@/lib/i18n";
 
 export function ChatbotWidget() {
+  const { locale, t } = useLanguage();
   const [isMounted, setIsMounted] = useState(false);
   const [isDemosRoute, setIsDemosRoute] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState<Message[]>([GREETING]);
+  const [messages, setMessages] = useState<Message[]>([
+    { role: "ai", content: t.chatbot.greeting },
+  ]);
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -46,6 +44,19 @@ export function ChatbotWidget() {
     window.addEventListener("open-rizky-chatbot", handleOpenEvent);
     return () => window.removeEventListener("open-rizky-chatbot", handleOpenEvent);
   }, []);
+
+  // Keep the initial greeting in sync when the visitor toggles language before chatting.
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length !== 1 || prev[0].role !== "ai") return prev;
+      const isDefaultGreeting =
+        prev[0].content === COPY.en.chatbot.greeting ||
+        prev[0].content === COPY.id.chatbot.greeting ||
+        prev[0].content.startsWith("Hi! I'm AI assistant");
+      if (!isDefaultGreeting) return prev;
+      return [{ role: "ai", content: t.chatbot.greeting }];
+    });
+  }, [t.chatbot.greeting]);
 
   useEffect(() => {
     if (!isMounted) return;
@@ -62,7 +73,7 @@ export function ChatbotWidget() {
   }, [isOpen]);
 
   const clearHistory = () => {
-    setMessages([GREETING]);
+    setMessages([{ role: "ai", content: t.chatbot.greeting }]);
     clearStoredHistory();
   };
 
@@ -87,7 +98,7 @@ export function ChatbotWidget() {
         const response = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: userMessage }),
+          body: JSON.stringify({ message: userMessage, locale }),
           signal: AbortSignal.timeout(30_000),
         });
 
@@ -98,20 +109,20 @@ export function ChatbotWidget() {
         } else {
           setMessages((prev) => [
             ...prev,
-            { role: "ai", content: "Sorry, technical problems." },
+            { role: "ai", content: t.chatbot.fallbackError },
           ]);
         }
       } catch (error) {
         console.error("Chat error:", error);
         setMessages((prev) => [
           ...prev,
-          { role: "ai", content: "Sorry, Gemini server is Error." },
+          { role: "ai", content: t.chatbot.networkError },
         ]);
       } finally {
         setIsLoading(false);
       }
     },
-    [isLoading]
+    [isLoading, locale, t.chatbot.fallbackError, t.chatbot.networkError]
   );
 
   const handleSend = () => {
@@ -138,7 +149,7 @@ export function ChatbotWidget() {
             {/* Responsive Chat Sheet (bottom sheet on mobile, floating card on desktop) */}
             <m.div
               role="dialog"
-              aria-label="Ask Rizky AI"
+              aria-label={t.chatbot.title}
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 24 }}
@@ -153,10 +164,10 @@ export function ChatbotWidget() {
                   </div>
                   <div className="min-w-0">
                     <h3 className="truncate text-base font-semibold leading-tight">
-                      Ask Rizky AI
+                      {t.chatbot.title}
                     </h3>
                     <p className="truncate text-xs text-primary-foreground/85">
-                      Grounded in Rahmad’s real experience.
+                      {t.chatbot.subtitle}
                     </p>
                   </div>
                 </div>
@@ -165,8 +176,8 @@ export function ChatbotWidget() {
                     <button
                       type="button"
                       onClick={clearHistory}
-                      aria-label="Clear chat history"
-                      title="Clear chat history"
+                      aria-label={t.chatbot.clearAria}
+                      title={t.chatbot.clearAria}
                       className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-primary-foreground/15 active:scale-95"
                     >
                       <Trash2 className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -175,7 +186,7 @@ export function ChatbotWidget() {
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
-                    aria-label="Close chat"
+                    aria-label={t.chatbot.closeAria}
                     className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-primary-foreground/15 active:scale-95"
                   >
                     <X className="h-5 w-5" aria-hidden="true" />
@@ -233,7 +244,7 @@ export function ChatbotWidget() {
                 {/* Recruiter starter prompts when conversation is fresh */}
                 {messages.length === 1 && !isLoading && (
                   <div className="flex flex-wrap gap-2 pt-1">
-                    {STARTER_PROMPTS.map((prompt) => (
+                    {t.chatbot.starterPrompts.map((prompt) => (
                       <button
                         key={prompt}
                         type="button"
@@ -251,7 +262,7 @@ export function ChatbotWidget() {
                     <div className="flex max-w-[80%] items-center gap-2 rounded-xl rounded-bl-none border border-border bg-secondary px-4 py-3 text-foreground">
                       <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-hidden="true" />
                       <span className="text-xs text-muted-foreground">
-                        Thinking…
+                        {t.chatbot.thinking}
                       </span>
                     </div>
                   </div>
@@ -266,14 +277,14 @@ export function ChatbotWidget() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSend()}
-                  placeholder="Ask about Rahmad’s work…"
+                  placeholder={t.chatbot.placeholder}
                   className="h-11 flex-1 rounded-xl border border-[color:var(--input-border)] bg-background px-3.5 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-primary sm:text-sm"
                 />
                 <button
                   type="button"
                   onClick={handleSend}
                   disabled={isLoading}
-                  aria-label="Send message"
+                  aria-label={t.chatbot.sendAria}
                   className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-colors hover:bg-primary/90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <SendHorizontal className="h-5 w-5" aria-hidden="true" />
@@ -293,7 +304,7 @@ export function ChatbotWidget() {
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
             className="flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-4 text-primary-foreground transition-colors hover:bg-primary/90 active:scale-95"
-            aria-label="Open chat"
+            aria-label={t.chatbot.openAria}
           >
             <MessageCircleQuestion className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span
@@ -301,7 +312,7 @@ export function ChatbotWidget() {
                 isDemosRoute ? "hidden sm:inline" : "inline"
               }`}
             >
-              Ask Me
+              {t.chatbot.fabLabel}
             </span>
           </m.button>
         </div>

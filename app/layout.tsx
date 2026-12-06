@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google'
 import './globals.css'
 import { MotionProvider } from '@/components/lazy-motion-provider'
 import { LazyChatbot } from '@/components/chatbot/lazy-chatbot'
+import { LanguageProvider } from '@/components/language-provider'
 
 const inter = Inter({
   subsets: ["latin"],
@@ -42,11 +43,13 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.variable} font-sans antialiased bg-background text-foreground`}>
-        <MotionProvider>
-          {children}
-          {/* Chatbot dimuat lazy (client-only) agar tidak membebani initial load */}
-          <LazyChatbot />
-        </MotionProvider>
+        <LanguageProvider>
+          <MotionProvider>
+            {children}
+            {/* Chatbot dimuat lazy (client-only) agar tidak membebani initial load */}
+            <LazyChatbot />
+          </MotionProvider>
+        </LanguageProvider>
       </body>
     </html>
   )

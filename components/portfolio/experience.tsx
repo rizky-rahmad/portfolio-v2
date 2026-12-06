@@ -2,90 +2,14 @@
 
 import { useState } from "react"
 import { Briefcase, Calendar, MapPin, Building2, CheckCircle2, ChevronDown, ChevronUp } from "lucide-react"
-
-const experiences = [
-  {
-    title: "Full Stack Developer",
-    company: "PT Unicorn",
-    location: "Ubud, Bali, Indonesia",
-    period: "Jun 2026 to Present",
-    type: "Full-time",
-    responsibilities: [
-      "Develops web, mobile, and AI applications for business operations, working with staff and managers to define product flows, test features, and support releases and follow-up improvements.",
-      "Channelflow: Worked with staff and managers to define messaging and booking flows, test features with users, and follow up on feedback. Extended an existing inbox across WhatsApp, Instagram, email, and TikTok. The platform handles approximately 17,700 messages and 3,500 bookings per month.",
-      "Developed AI messaging and booking features using semantic search, knowledge-base retrieval (RAG), and staff handoff. The AI agent generates an average of about 400 replies per day.",
-      "Added WhatsApp voice-note transcription and role-based permissions and worked on message queues, retries, crash handoff, and photo understanding.",
-      "Extended an existing Expo Android booking app supporting day, list, and month views, improved analytics and added over-the-air updates.",
-      "Built a voice booking agent from the initial concept, defining conversation flows and testing calls. The pilot includes availability checks, booking tools, and caller confirmation before saving a reservation.",
-      "PeopleOS: Developed web and mobile features for a platform used by 154 employees for hiring, training, scheduling, GPS clock-in, and leave. Work includes leave requests, approval flows, and leave-tracker exports.",
-      "Developed AI interview authoring features and integration fixes, including controls for reviewing the interviewer’s script.",
-      "Unicorn CMS: Built a drag-and-drop page builder from the initial concept, defining editor workflows and guiding implementation. Includes 20+ components, device-specific layouts, and version history.",
-      "Added website imports, brand-domain publishing, SEO, and tracking, with end-to-end checks in Playwright.",
-    ],
-    skills: [
-      "Next.js",
-      "Hono",
-      "Mastra",
-      "BullMQ",
-      "PostgreSQL",
-      "Drizzle",
-      "React Native (Expo)",
-      "LiveKit",
-      "Playwright",
-    ],
-  },
-  {
-    title: "Full Stack Developer",
-    company: "BPSDM Aceh",
-    location: "Aceh, Indonesia",
-    period: "Sep 2025 to Nov 2025",
-    type: "Contract",
-    responsibilities: [
-      "Built SIKEMAS (sikemasbpsdm.web.id), a complaint management platform with ticket tracking, role-based access, audit logs, and analytics.",
-      "Developed an online attendance system with role-based access, one check-in per employee per day, and daily and monthly reports.",
-    ],
-    skills: ["React", "Node.js", "Express", "PostgreSQL"],
-  },
-  {
-    title: "Website Developer & IT Support",
-    company: "Aceh Besar Prosecutor’s Office",
-    location: "Aceh Besar, Indonesia",
-    period: "2022 to 2024",
-    type: "Full-time",
-    responsibilities: [
-      "Maintained the public WordPress website and produced digital assets, including banners, videos, and infographics.",
-      "Provided technical support and troubleshooting for 40+ staff members.",
-    ],
-    skills: ["WordPress", "Technical Support", "Digital Assets"],
-  },
-  {
-    title: "Office Administrator & IT Support",
-    company: "DS&AI Syiah Kuala University",
-    location: "Banda Aceh, Indonesia",
-    period: "2021",
-    type: "Contract",
-    responsibilities: [
-      "Resolved staff and student IT issues within 24 hours and assisted with digital content.",
-    ],
-    skills: ["IT Support", "Digital Content"],
-  },
-  {
-    title: "Website Developer",
-    company: "AGC-Scopus 2019 (The 2nd Aceh Global Conference)",
-    location: "Banda Aceh, Indonesia",
-    period: "2019",
-    type: "Project",
-    responsibilities: [
-      "Designed and managed the conference website for 100+ attendees, with live updates during the event.",
-    ],
-    skills: ["Web Design", "Content Management"],
-  },
-]
+import { useLanguage } from "@/components/language-provider"
 
 const MOBILE_INITIAL_BULLETS = 3
 
 export function Experience() {
+  const { t } = useLanguage()
   const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({})
+  const experiences = t.experience.items
 
   const toggleExpand = (key: string) => {
     setExpandedCards((prev) => ({ ...prev, [key]: !prev[key] }))
@@ -97,10 +21,10 @@ export function Experience() {
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
-            Professional Experience
+            {t.experience.heading}
           </h2>
           <p className="mt-4 text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto text-pretty">
-            Experience in web, mobile, and AI applications, alongside IT support.
+            {t.experience.subheading}
           </p>
         </div>
 
@@ -113,7 +37,7 @@ export function Experience() {
           />
 
           {experiences.map((exp, index) => {
-            const cardKey = `${exp.company}-${exp.period}`
+            const cardKey = exp.id
             const isExpanded = Boolean(expandedCards[cardKey])
             const hasMore = exp.responsibilities.length > MOBILE_INITIAL_BULLETS
 
@@ -215,12 +139,12 @@ export function Experience() {
                     >
                       {isExpanded ? (
                         <>
-                          <span>Show fewer highlights</span>
+                          <span>{t.experience.showFewer}</span>
                           <ChevronUp className="w-4 h-4" aria-hidden="true" />
                         </>
                       ) : (
                         <>
-                          <span>Show all {exp.responsibilities.length} highlights</span>
+                          <span>{t.experience.showAll(exp.responsibilities.length)}</span>
                           <ChevronDown className="w-4 h-4" aria-hidden="true" />
                         </>
                       )}

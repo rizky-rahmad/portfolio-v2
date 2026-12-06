@@ -3,6 +3,7 @@
 import { m } from "framer-motion"
 import Image from "next/image"
 import { Download, Github, Linkedin, Mail, MessageCircleQuestion } from "lucide-react"
+import { useLanguage } from "@/components/language-provider"
 
 // Deterministic positions so SSR and client markup match (no hydration mismatch),
 // animated purely via CSS on the compositor thread.
@@ -13,6 +14,7 @@ const PARTICLES = Array.from({ length: 12 }, (_, i) => ({
 }))
 
 export function Hero() {
+  const { t } = useLanguage()
   const handleOpenChatbot = () => {
     window.dispatchEvent(new CustomEvent("open-rizky-chatbot"))
   }
@@ -67,17 +69,17 @@ export function Hero() {
       {/* Content */}
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
         <h1 className="animate-rise text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-balance">
-          <span className="text-foreground">{"Hi, I’m "}</span>
+          <span className="text-foreground">{t.hero.greeting}</span>
           <span className="text-primary">Rahmad Rizki</span>
         </h1>
 
         {/* Measured as the LCP element on mobile: no opacity fade, no delay. */}
         <p className="animate-rise mt-5 sm:mt-6 text-base sm:text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto text-pretty">
           <span className="text-foreground font-medium">
-            Full Stack, Software &amp; Forward Deployed Engineer
+            {t.hero.roles}
           </span>
           <span className="block mt-2 text-sm sm:text-lg md:text-xl">
-            Web, Mobile &amp; AI Applications for Business Workflows
+            {t.hero.subtitle}
           </span>
         </p>
 
@@ -94,7 +96,7 @@ export function Hero() {
             className="inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98] sm:w-auto"
           >
             <MessageCircleQuestion className="h-5 w-5 shrink-0" aria-hidden="true" />
-            Ask My AI
+            {t.hero.askAi}
           </m.button>
 
           <div className="grid grid-cols-2 gap-3 sm:flex sm:items-center">
@@ -108,7 +110,7 @@ export function Hero() {
               whileTap={{ scale: 0.97 }}
               className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-border bg-secondary px-5 text-sm sm:text-base font-semibold text-secondary-foreground transition-colors hover:bg-secondary/80 active:scale-[0.98]"
             >
-              View Work
+              {t.hero.viewWork}
             </m.a>
             <m.a
               href="https://drive.google.com/file/d/1eJC581O-3jCJcRirbylo5mdYUhYFhA7a/view?usp=sharing"
@@ -119,7 +121,7 @@ export function Hero() {
               className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-border bg-secondary px-5 text-sm sm:text-base font-semibold text-secondary-foreground transition-colors hover:bg-secondary/80 active:scale-[0.98]"
             >
               <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
-              Resume
+              {t.hero.resume}
             </m.a>
           </div>
         </div>
