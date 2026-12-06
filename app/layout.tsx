@@ -11,21 +11,58 @@ const inter = Inter({
   variable: '--font-inter'
 });
 
+const SITE_URL = 'https://rizky-portfolio.pages.dev'
+const SITE_NAME = 'Rahmad Rizki'
+const SITE_TITLE = 'Rahmad Rizki | Full Stack Developer | Software Engineer | Forward Deployed Engineer'
+const SITE_DESCRIPTION = 'Full Stack Developer building web, mobile, and AI applications. Interested in Full Stack Developer, Software Engineer, and Forward Deployed Engineer opportunities.'
+
+const STRUCTURED_DATA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      alternateName: ['Rizky Portfolio', 'Rahmad Rizki Portfolio'],
+      url: `${SITE_URL}/`,
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#person`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      jobTitle: 'Full Stack Developer & Software Engineer',
+    },
+  ],
+}
+
 export const metadata: Metadata = {
-  title: 'Rahmad Rizki | Full Stack Developer | Software Engineer | Forward Deployed Engineer',
-  description: 'Full Stack Developer building web, mobile, and AI applications. Interested in Full Stack Developer, Software Engineer, and Forward Deployed Engineer opportunities.',
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords: ['Full Stack Developer', 'Software Engineer', 'Forward Deployed Engineer', 'React', 'Next.js', 'Node.js', 'AI', 'Indonesia'],
-  authors: [{ name: 'Rahmad Rizki' }],
-  creator: 'Rahmad Rizki',
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  alternates: {
+    canonical: '/',
+  },
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
   openGraph: {
-    title: 'Rahmad Rizki | Full Stack Developer | Software Engineer | Forward Deployed Engineer',
-    description: 'Full Stack Developer building web, mobile, and AI applications. Interested in Full Stack Developer, Software Engineer, and Forward Deployed Engineer opportunities.',
+    siteName: SITE_NAME,
+    url: SITE_URL,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rahmad Rizki | Full Stack Developer | Software Engineer | Forward Deployed Engineer',
-    description: 'Full Stack Developer building web, mobile, and AI applications. Interested in Full Stack Developer, Software Engineer, and Forward Deployed Engineer opportunities.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 }
 
@@ -42,6 +79,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+        />
+      </head>
       <body className={`${inter.variable} font-sans antialiased bg-background text-foreground`}>
         <LanguageProvider>
           <MotionProvider>
