@@ -31,6 +31,14 @@ test("EN and ID dictionaries have matching item counts and IDs", () => {
     COPY.id.experience.items.map((i) => i.id)
   );
   assert.deepEqual(
+    COPY.en.experience.items.map((i) =>
+      (i.projects ?? []).map((p) => [p.name, p.demoUrl ?? null, p.points.length])
+    ),
+    COPY.id.experience.items.map((i) =>
+      (i.projects ?? []).map((p) => [p.name, p.demoUrl ?? null, p.points.length])
+    )
+  );
+  assert.deepEqual(
     COPY.en.certifications.others.map((i) => i.id),
     COPY.id.certifications.others.map((i) => i.id)
   );

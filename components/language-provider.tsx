@@ -20,6 +20,7 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 function getTitleForPath(pathname: string, copy: PortfolioCopy): string {
+  if (pathname.startsWith("/demos/nerve-systems")) return copy.meta.nerveSystemsTitle
   if (pathname.startsWith("/demos/channelflow")) return copy.meta.channelflowTitle
   if (pathname.startsWith("/demos/peopleos")) return copy.meta.peopleosTitle
   if (pathname.startsWith("/demos/unicorn-cms")) return copy.meta.unicornCmsTitle

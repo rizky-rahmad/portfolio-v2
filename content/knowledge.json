@@ -7,12 +7,17 @@
   {
     "id": "skills",
     "title": "Skills",
-    "text": "Product Delivery: Requirements clarification, user flows, AI-assisted development with Claude Code, functional testing, release preparation\nAI Applications: LLM integration, semantic search and embeddings, retrieval-augmented generation (RAG), prompt design, tool calling, guardrails, human handoff, voice agents, Mastra, Gemini, OpenRouter, OpenAI Whisper, LiveKit\nWeb & Mobile: JavaScript (ES6+), TypeScript, HTML5, CSS3, React, Next.js, Tailwind CSS, Vite, React Native, Expo, responsive design, over-the-air updates\nBack-End & Data: Node.js, Hono, Express, NestJS, REST APIs, webhooks, Socket.IO, BullMQ, PostgreSQL, Drizzle ORM, Prisma, Redis, Supabase, JWT, OAuth 2.0, role-based access control\nDeployment & Testing: Docker, Coolify, Cloudflare, Vercel, GitHub Actions, Git, Vitest, Playwright, AI-assisted test creation and execution\nDesign: UI/UX fundamentals, Figma, Adobe Photoshop, Adobe Illustrator"
+    "text": "Product Delivery: Requirements clarification, user flows, AI-assisted development with Claude Code, functional testing, release preparation\nAI Applications: LLM integration, semantic search and embeddings, retrieval-augmented generation (RAG), prompt design, tool calling, guardrails, human handoff, voice agents, Mastra, Gemini, OpenRouter, OpenAI Whisper, LiveKit\nWeb & Mobile: JavaScript (ES6+), TypeScript, HTML5, CSS3, React, Next.js, Tailwind CSS, Vite, React Native, Expo, responsive design, over-the-air updates\nBack-End & Data: Go, SQLite, Node.js, Hono, Express, NestJS, REST APIs, webhooks, Socket.IO, BullMQ, PostgreSQL, Drizzle ORM, Prisma, Redis, Supabase, JWT, OAuth 2.0, role-based access control\nDeployment & Testing: Docker, Coolify, Cloudflare, Vercel, GitHub Actions, Git, Vitest, Playwright, AI-assisted test creation and execution\nDesign: UI/UX fundamentals, Figma, Adobe Photoshop, Adobe Illustrator"
   },
   {
     "id": "pt-unicorn-overview",
     "title": "PT Unicorn overview",
-    "text": "Full Stack Developer | PT Unicorn | Ubud, Bali | Jun 2026 - Present\nDevelops web, mobile, and AI applications for business operations, working with staff and managers to define product flows, test features, and support releases and follow-up improvements."
+    "text": "Full Stack Developer | PT Unicorn | Ubud, Bali | Jun 2026 - Present\nDevelops web, mobile, AI, and internal infrastructure monitoring applications for business operations, working directly with staff and managers to define product flows, test features, and ship releases."
+  },
+  {
+    "id": "the-nerve-systems",
+    "title": "The Nerve Systems",
+    "text": "The Nerve Systems | Infrastructure & service monitoring portal\nStack: Go (Gin), SQLite (sqlc, goose), React, TypeScript, Playwright\nBuilt a lightweight single-binary internal monitoring portal replacing heavy Prometheus/Grafana/Loki stacks.\nTracks servers (via Coolify and Sentinel SSH metrics), apps, containers, domains, AI agents, third-party vendors, and POS outlets on an interactive service map with a floating Problems panel.\nIncludes AI and vendor credit balance tracking (OpenRouter, OpenAI, Cartesia, Alibaba Cloud, Fonnte), encrypted credential storage (AES-256-GCM), and grouped WhatsApp alerting via Fonnte."
   },
   {
     "id": "channelflow",

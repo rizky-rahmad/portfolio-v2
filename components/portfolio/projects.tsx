@@ -184,6 +184,79 @@ export function Projects() {
               )
             })}
         </div>
+
+        {/* More Projects (compact 2-col grid) */}
+        {featuredProjects.some((p) => !p.featured) && (
+          <div className="mt-16 sm:mt-20">
+            <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-6">
+              {t.projects.moreProjectsHeading}
+            </h3>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {featuredProjects
+                .filter((p) => !p.featured)
+                .map((project) => (
+                  <article
+                    key={project.id}
+                    className="rounded-2xl bg-card border border-border overflow-hidden flex flex-col transition-colors hover:border-primary/40"
+                  >
+                    <div className="relative aspect-video bg-secondary border-b border-border">
+                      <Image
+                        src={project.image}
+                        alt={t.projects.screenshotAlt(project.title)}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="p-5 flex flex-col flex-1">
+                      <h4 className="text-lg font-bold text-foreground mb-2">
+                        {project.title}
+                      </h4>
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
+                        {project.description}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5 mb-4">
+                        {project.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-1 text-xs rounded-lg bg-secondary text-secondary-foreground"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      {(project.liveUrl || project.githubUrl) && (
+                        <div className="flex items-center gap-3 flex-wrap">
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-3.5 text-xs sm:text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                            >
+                              <span>{t.projects.liveDemo}</span>
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            </a>
+                          )}
+                          {project.githubUrl && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border border-border bg-secondary px-3.5 text-xs sm:text-sm font-medium text-secondary-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                            >
+                              <Github className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span>{t.projects.sourceCode}</span>
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )

@@ -318,6 +318,53 @@ await page.waitForTimeout(600);
 await page.screenshot({ path: `${SHOT}ucms-mobile.png` });
 check("mobile toast visible", await page.getByText(/Mobile: columns stack/).isVisible());
 
+// ---------- nerve-systems (Map + Credits) ----------
+await page.goto(`${BASE}/demos/nerve-systems`, { waitUntil: "networkidle" });
+await page.waitForTimeout(800);
+check("ns map svg visible", await page.locator("svg.ns-map-svg").isVisible());
+check("ns problems panel visible", await page.getByRole("region", { name: "Problems" }).isVisible());
+check("ns default node card visible", await page.getByTestId("node-card").isVisible());
+await page.screenshot({ path: `${SHOT}ns-map-dark.png` });
+
+// click a problem row -> NodeCard focuses that node
+await page.getByRole("region", { name: "Problems" }).getByRole("button", { name: /Voice Agent/ }).click();
+await page.waitForTimeout(300);
+check("ns problem click updates card", await page.getByTestId("node-card").getByText("Voice Agent").isVisible());
+
+// simulate outage toggle -> adds ChannelFlow critical alert + Fonnte toast, then resolve
+await page.getByRole("button", { name: "Simulate outage" }).click();
+await page.waitForTimeout(250);
+check("ns simulate outage alerts", await page.getByText("WhatsApp alert sent via Fonnte").isVisible());
+await page.getByRole("button", { name: "Resolve outage" }).click();
+await page.waitForTimeout(200);
+
+// switch to light Ink theme
+await page.getByRole("button", { name: "Switch to light mode" }).click();
+await page.waitForTimeout(300);
+check("ns light mode active", (await page.locator('.ns-root[data-theme="light"]').count()) === 1);
+await page.screenshot({ path: `${SHOT}ns-map-light.png` });
+await page.getByRole("button", { name: "Switch to dark mode" }).click();
+
+// switch to Credits tab
+await page.getByRole("tab", { name: "Credits" }).click();
+await page.waitForTimeout(400);
+check("ns credits rows visible", (await page.getByTestId("credit-row").count()) >= 5);
+check("ns failed vendor visible", await page.getByText("Couldn't fetch").isVisible());
+await page.screenshot({ path: `${SHOT}ns-credits.png` });
+
+// Refresh balances recovers Alibaba Cloud
+await page.getByRole("button", { name: "Refresh balances" }).click();
+await page.waitForTimeout(600);
+check("ns refresh recovers vendor", (await page.getByText("Couldn't fetch").count()) === 0);
+
+// Edit OpenAI budget modal
+await page.getByRole("button", { name: "Enter budget" }).click();
+await page.waitForTimeout(250);
+await page.locator("#ns-budget-input").fill("80");
+await page.getByRole("button", { name: "Save amount" }).click();
+await page.waitForTimeout(250);
+check("ns budget update applied", await page.getByText("$55.20").isVisible());
+
 check("no console/page errors", errors.length === 0, errors.join(" | ").slice(0, 500));
 
 await browser.close();

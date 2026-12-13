@@ -11,6 +11,7 @@ export interface PortfolioCopy {
   meta: {
     homeTitle: string
     demosTitle: string
+    nerveSystemsTitle: string
     channelflowTitle: string
     peopleosTitle: string
     unicornCmsTitle: string
@@ -103,7 +104,7 @@ export interface PortfolioCopy {
     heading: string
     subheading: string
     showFewer: string
-    showAll: (count: number) => string
+    showAllProjects: (count: number) => string
     items: Array<{
       id: string
       title: string
@@ -112,6 +113,11 @@ export interface PortfolioCopy {
       period: string
       type: string
       responsibilities: string[]
+      projects?: Array<{
+        name: string
+        demoUrl?: string
+        points: string[]
+      }>
       skills: string[]
     }>
   }
@@ -143,8 +149,8 @@ export interface PortfolioCopy {
   projects: {
     heading: string
     subheading: string
+    moreProjectsHeading: string
     defaultLabel: string
-    teamProjectLabel: string
     showLess: string
     readFullOverview: string
     interactiveDemo: string
@@ -236,6 +242,15 @@ export interface PortfolioCopy {
     footerTop: string
     backToTopAria: string
     sectionsAria: (title: string) => string
+    nerveSystems: {
+      indexDescription: string
+      shellDescription: string
+      tries: string[]
+      tabs: {
+        map: string
+        credits: string
+      }
+    }
     channelflow: {
       description: string
       tries: string[]
@@ -269,6 +284,7 @@ export const COPY: Record<Locale, PortfolioCopy> = {
     meta: {
       homeTitle: "Rahmad Rizki | Full Stack, Software & Forward Deployed Engineer",
       demosTitle: "Interactive Demos | Rahmad Rizki",
+      nerveSystemsTitle: "The Nerve Systems Demo | Rahmad Rizki",
       channelflowTitle: "Channelflow Demo | Rahmad Rizki",
       peopleosTitle: "PeopleOS Demo | Rahmad Rizki",
       unicornCmsTitle: "Unicorn CMS Demo | Rahmad Rizki",
@@ -299,7 +315,7 @@ export const COPY: Record<Locale, PortfolioCopy> = {
       heading: "About Me",
       subheading: "Shipping web, mobile, and AI software for real operations.",
       cardTitle: "Background",
-      bio: "I build web, mobile, and AI applications for business operations. Day to day, I work directly with staff and managers to map product flows, guide AI-assisted implementation with Claude Code, test with real users, and handle releases. My recent work covers omnichannel messaging, booking, HR operations, and a multi-brand page builder. I’m open to full-time and international remote roles, including Forward Deployed Engineer positions.",
+      bio: "I build web, mobile, AI, and internal monitoring systems for business operations. Day to day, I work directly with staff and managers to map flows, ship with Claude Code, test with real users, and handle releases across omnichannel messaging, booking, HR, multi-brand CMS, and service observability. Open to full-time and international remote roles, including Forward Deployed Engineer.",
       bioLabels: {
         location: "Location",
         phone: "Phone",
@@ -320,71 +336,51 @@ export const COPY: Record<Locale, PortfolioCopy> = {
       },
       skillItems: {
         productDelivery: [
-          "Requirements clarification",
-          "User flows",
-          "AI-assisted development with Claude Code",
-          "Functional testing",
-          "Release preparation",
+          "Product flows & scoping",
+          "AI-assisted delivery (Claude Code)",
+          "User testing",
+          "Release ownership",
         ],
         aiApplications: [
-          "LLM integration",
-          "Semantic search & embeddings",
-          "Retrieval-augmented generation (RAG)",
-          "Prompt design",
-          "Tool calling",
-          "Guardrails",
+          "RAG & semantic search",
+          "Tool calling & guardrails",
           "Human handoff",
-          "Voice agents",
+          "Voice agents (LiveKit)",
           "Mastra",
           "Gemini",
           "OpenRouter",
           "OpenAI Whisper",
-          "LiveKit",
         ],
         webMobile: [
-          "JavaScript (ES6+)",
           "TypeScript",
-          "HTML5",
-          "CSS3",
           "React",
           "Next.js",
           "Tailwind CSS",
           "Vite",
-          "React Native",
-          "Expo",
-          "Responsive design",
-          "Over-the-air updates",
+          "React Native (Expo)",
+          "OTA updates",
         ],
         backendData: [
+          "Go",
+          "Gin",
+          "SQLite",
           "Node.js",
           "Hono",
           "Express",
-          "NestJS",
-          "REST APIs",
-          "Webhooks",
-          "Socket.IO",
-          "BullMQ",
           "PostgreSQL",
           "Drizzle ORM",
-          "Prisma",
-          "Redis",
-          "Supabase",
-          "JWT",
-          "OAuth 2.0",
-          "Role-based access control",
+          "Redis & BullMQ",
+          "RBAC & OAuth 2.0",
         ],
         deploymentTesting: [
           "Docker",
           "Coolify",
           "Cloudflare",
-          "Vercel",
           "GitHub Actions",
-          "Git",
           "Vitest",
-          "Playwright",
-          "AI-assisted test creation & execution",
+          "Playwright E2E",
         ],
-        design: ["UI/UX fundamentals", "Figma", "Adobe Photoshop", "Adobe Illustrator"],
+        design: ["UI/UX systems", "Figma"],
       },
     },
     education: {
@@ -444,9 +440,9 @@ export const COPY: Record<Locale, PortfolioCopy> = {
     },
     experience: {
       heading: "Work Experience",
-      subheading: "Production systems I’ve built and maintained across web, mobile, AI, and IT support.",
+      subheading: "Production systems I’ve built and maintained across web, mobile, AI, and infrastructure.",
       showFewer: "Show fewer highlights",
-      showAll: (count) => `Show all ${count} highlights`,
+      showAllProjects: (count) => `Show all ${count} projects`,
       items: [
         {
           id: "pt-unicorn",
@@ -455,25 +451,50 @@ export const COPY: Record<Locale, PortfolioCopy> = {
           location: "Ubud, Bali, Indonesia",
           period: "Jun 2026 to Present",
           type: "Full-time",
-          responsibilities: [
-            "Build web, mobile, and AI apps for daily operations, working directly with staff and managers to map flows, test features, and ship follow-up fixes.",
-            "Channelflow: Worked with staff and managers to define messaging and booking flows, test with users, and iterate on feedback. Extended an existing inbox across WhatsApp, Instagram, email, and TikTok handling ~17,700 messages and 3,500 bookings per month.",
-            "Built AI messaging and booking features with semantic search, knowledge-base retrieval (RAG), and staff handoff. The AI agent drafts around 400 replies per day.",
-            "Added WhatsApp voice-note transcription and role-based permissions, and worked on message queues, retries, crash handoff, and photo understanding.",
-            "Extended an Expo Android booking app with day, list, and month views, improved analytics, and added over-the-air updates.",
-            "Built a voice booking agent from scratch, designing call flows and testing live calls. The pilot checks availability, runs booking tools, and confirms details with callers before saving a reservation.",
-            "PeopleOS: Built web and mobile features for an HR platform used by 154 employees for hiring, training, scheduling, GPS clock-in, and leave, including leave requests, two-step approvals, and leave-tracker exports.",
-            "Built AI interview authoring features and integration fixes, including controls for reviewing the interviewer’s script.",
-            "Unicorn CMS: Built a drag-and-drop page builder from the initial concept with 20+ components, per-device layouts, and version history.",
-            "Added website imports, brand-domain publishing, SEO controls, and tracking, verified with end-to-end Playwright checks.",
+          responsibilities: [],
+          projects: [
+            {
+              name: "The Nerve Systems",
+              demoUrl: "/demos/nerve-systems",
+              points: [
+                "Built a lightweight monitoring portal (single Go binary, SQLite, React) replacing heavy observability stacks.",
+                "Shipped an interactive service map for servers, apps, domains, AI agents, and POS outlets with live status.",
+                "Added AI/vendor credit tracking and grouped WhatsApp alerts via Fonnte with 4-hour active repeats.",
+              ],
+            },
+            {
+              name: "Channelflow",
+              demoUrl: "/demos/channelflow",
+              points: [
+                "Extended omnichannel inbox (WhatsApp, IG, email, TikTok) handling ~17,700 messages and 3,500 bookings/mo.",
+                "Built RAG AI replies (~400 drafts/day) with staff handoff, voice-note transcription, and queue retries.",
+                "Extended Expo Android booking app (day/list/month views, OTA updates) and built a LiveKit voice booking pilot.",
+              ],
+            },
+            {
+              name: "PeopleOS",
+              demoUrl: "/demos/peopleos",
+              points: [
+                "Shipped web and Expo mobile HR features for 154 employees: GPS clock-in, leave, and two-step approvals.",
+                "Built AI interview authoring controls and integration fixes for reviewing interviewer scripts.",
+              ],
+            },
+            {
+              name: "Unicorn CMS",
+              demoUrl: "/demos/unicorn-cms",
+              points: [
+                "Built a drag-and-drop multi-brand page builder from scratch with 20+ components and per-device layouts.",
+                "Added site imports, custom-domain publishing, SEO controls, and Playwright E2E verification.",
+              ],
+            },
           ],
           skills: [
+            "Go",
+            "SQLite",
             "Next.js",
             "Hono",
             "Mastra",
-            "BullMQ",
             "PostgreSQL",
-            "Drizzle",
             "React Native (Expo)",
             "LiveKit",
             "Playwright",
@@ -576,8 +597,8 @@ export const COPY: Record<Locale, PortfolioCopy> = {
     projects: {
       heading: "Selected Projects",
       subheading: "Shipped products and prototypes you can inspect live or try right in your browser.",
+      moreProjectsHeading: "More Projects",
       defaultLabel: "Personal project",
-      teamProjectLabel: "Team Project, PT Unicorn",
       showLess: "Show less",
       readFullOverview: "Read full overview",
       interactiveDemo: "Interactive Demo",
@@ -589,43 +610,54 @@ export const COPY: Record<Locale, PortfolioCopy> = {
       viewSourceAria: (title) => `View the ${title} source on GitHub`,
       items: [
         {
+          id: "nerve-systems",
+          title: "The Nerve Systems: Infrastructure & Service Map",
+          description:
+            "Single-binary Go and SQLite monitoring portal replacing heavy observability stacks. Tracks servers, apps, domains, AI agents, and POS outlets on an interactive service map, alongside AI vendor credit balances and grouped WhatsApp alerts.",
+          image: "/images/projects/nerve-systems.webp",
+          demoUrl: "/demos/nerve-systems",
+          stack: ["Go", "SQLite", "React", "TypeScript", "Playwright"],
+          featured: true,
+          label: "PT Unicorn",
+        },
+        {
           id: "channelflow",
           title: "Channelflow: Omnichannel AI Agent",
           description:
-            "Extended an inbox spanning WhatsApp, Instagram, email, and TikTok that handles roughly 17,700 messages and 3,500 bookings per month. Built AI replies and booking flows with semantic search, RAG, and staff handoff (averaging ~400 AI replies/day), plus WhatsApp voice-note transcription, RBAC, message queues, retries, and photo understanding. Also extended the Expo Android booking app with day/list/month views and OTA updates, and built a voice booking agent pilot that checks availability and confirms reservations by phone.",
+            "Omnichannel inbox (WhatsApp, IG, email, TikTok) handling ~17,700 messages and 3,500 bookings/month. Includes RAG AI replies (~400 drafts/day) with staff handoff, Expo Android booking app, and a LiveKit voice booking agent pilot.",
           image: "/images/projects/channelflow.webp",
           demoUrl: "/demos/channelflow",
           stack: ["Next.js", "Hono", "Mastra", "BullMQ", "PostgreSQL", "Drizzle", "Expo", "LiveKit"],
           featured: true,
-          label: "Team Project, PT Unicorn",
+          label: "PT Unicorn",
         },
         {
           id: "peopleos",
           title: "PeopleOS: HR Operations Platform",
           description:
-            "Built web and mobile features for an internal HR platform used by 154 employees for hiring, training, scheduling, GPS clock-in, and leave. Implemented leave requests, two-step approval flows, leave-tracker exports, and AI interview authoring controls for reviewing interviewer scripts.",
+            "Web and Expo mobile HR platform used by 154 employees for hiring, scheduling, GPS clock-in, and two-step leave approvals, plus AI interview script authoring controls.",
           image: "/images/projects/peopleos.webp",
           demoUrl: "/demos/peopleos",
           stack: ["React", "Express", "PostgreSQL", "Drizzle", "React Native (Expo)"],
           featured: true,
-          label: "Team Project, PT Unicorn",
+          label: "PT Unicorn",
         },
         {
           id: "unicorn-cms",
           title: "Unicorn CMS: Multi-brand Website Builder",
           description:
-            "Built a drag-and-drop page builder from the initial concept, shipping 20+ components, per-device layouts, and version history. Added website imports, brand-domain publishing, SEO settings, and analytics tracking, backed by Playwright end-to-end tests.",
+            "Drag-and-drop page builder with 20+ components, per-device layouts, version history, site imports, custom-domain publishing, and Playwright end-to-end tests.",
           image: "/images/projects/unicorn-cms.webp",
           demoUrl: "/demos/unicorn-cms",
           stack: ["Next.js", "Hono", "PostgreSQL", "Drizzle", "Tiptap", "Playwright"],
           featured: true,
-          label: "Team Project, PT Unicorn",
+          label: "PT Unicorn",
         },
         {
           id: "portfolio-ai",
           title: "Portfolio with AI Assistant",
           description:
-            "Built a bilingual AI assistant (English and Indonesian) grounded in my resume data. Cut reply latency from ~49s to ~2s by indexing the resume only on changes instead of fetching it per request. Removed a CSS fade-in that delayed LCP, lifting mobile PageSpeed from 90 to 98 and cutting LCP from 1,536 ms to 508 ms.",
+            "Bilingual AI assistant grounded in my resume with semantic indexing (reply latency cut from ~49s to ~2s). Optimized rendering to lift mobile PageSpeed from 90 to 98 (LCP 508 ms).",
           image: "/images/projects/portfolio-ai.webp",
           liveUrl: "https://rizky-portfolio.pages.dev",
           githubUrl: "https://github.com/rizky-rahmad/portfolio-v2",
@@ -641,7 +673,7 @@ export const COPY: Record<Locale, PortfolioCopy> = {
           liveUrl: "https://apply-mate-ai-nine.vercel.app",
           githubUrl: "https://github.com/rizky-rahmad/ApplyMateAi",
           stack: ["Next.js", "TypeScript", "Gemini", "Tailwind CSS"],
-          featured: true,
+          featured: false,
         },
         {
           id: "barakah-qurban",
@@ -652,7 +684,7 @@ export const COPY: Record<Locale, PortfolioCopy> = {
           liveUrl: "https://barakah-qurban.vercel.app",
           githubUrl: "https://github.com/rizky-rahmad/barakah-qurban",
           stack: ["Next.js", "React 19", "TypeScript", "Tailwind CSS v4", "Radix UI"],
-          featured: true,
+          featured: false,
         },
         {
           id: "sikemas",
@@ -670,7 +702,7 @@ export const COPY: Record<Locale, PortfolioCopy> = {
             "JWT",
             "Google OAuth 2.0",
           ],
-          featured: true,
+          featured: false,
         },
         {
           id: "attendance",
@@ -679,7 +711,7 @@ export const COPY: Record<Locale, PortfolioCopy> = {
             "Built an employee attendance system for BPSDM Aceh with role-based access, one check-in per employee per day, and daily/monthly reports.",
           image: "/images/projects/attendance.webp",
           stack: ["React (Vite)", "Bootstrap 5", "Node.js", "Express", "PostgreSQL", "JWT"],
-          featured: true,
+          featured: false,
         },
       ],
     },
@@ -758,6 +790,15 @@ export const COPY: Record<Locale, PortfolioCopy> = {
       footerTop: "Top",
       backToTopAria: "Back to top",
       sectionsAria: (title) => `${title} sections`,
+      nerveSystems: {
+        indexDescription: "Interactive service topology map, floating problems panel, and AI vendor credit tracker.",
+        shellDescription: "Single-binary monitoring portal mock with interactive service map, problems panel, and vendor credits.",
+        tries: ["Service map", "Problems panel", "Vendor credits"],
+        tabs: {
+          map: "Service Map",
+          credits: "Credits",
+        },
+      },
       channelflow: {
         description: "Omnichannel AI inbox, booking wizard, staff board, and live voice agent.",
         tries: ["AI inbox", "Booking", "Mobile board", "Voice"],
@@ -789,6 +830,7 @@ export const COPY: Record<Locale, PortfolioCopy> = {
     meta: {
       homeTitle: "Rahmad Rizki | Full Stack, Software & Forward Deployed Engineer",
       demosTitle: "Demo Interaktif | Rahmad Rizki",
+      nerveSystemsTitle: "Demo The Nerve Systems | Rahmad Rizki",
       channelflowTitle: "Demo Channelflow | Rahmad Rizki",
       peopleosTitle: "Demo PeopleOS | Rahmad Rizki",
       unicornCmsTitle: "Demo Unicorn CMS | Rahmad Rizki",
@@ -819,7 +861,7 @@ export const COPY: Record<Locale, PortfolioCopy> = {
       heading: "Tentang Saya",
       subheading: "Membangun produk web, mobile, dan AI yang dipakai langsung di operasional bisnis.",
       cardTitle: "Profil Singkat",
-      bio: "Saya membangun aplikasi web, mobile, dan AI untuk operasional bisnis. Sehari-hari saya berdiskusi langsung dengan staf dan manajer untuk menyusun alur produk, mengarahkan implementasi berbantuan AI dengan Claude Code, menguji fitur bersama user, lalu mengawal rilisnya. Pekerjaan saya banyak menyentuh omnichannel messaging, sistem booking, operasional HR, dan website builder multi-brand. Saat ini saya terbuka untuk posisi full-time maupun remote internasional, termasuk Forward Deployed Engineer.",
+      bio: "Saya membangun aplikasi web, mobile, AI, dan sistem monitoring internal untuk operasional bisnis. Sehari-hari saya berdiskusi langsung dengan staf dan manajer untuk menyusun alur produk, membangun dengan Claude Code, menguji bersama user, lalu mengawal rilis lintas omnichannel messaging, booking, HR, CMS multi-brand, dan observability layanan. Terbuka untuk posisi full-time maupun remote internasional, termasuk Forward Deployed Engineer.",
       bioLabels: {
         location: "Lokasi",
         phone: "Telepon / WA",
@@ -840,71 +882,51 @@ export const COPY: Record<Locale, PortfolioCopy> = {
       },
       skillItems: {
         productDelivery: [
-          "Klarifikasi requirement",
-          "User flows",
-          "AI-assisted development dengan Claude Code",
-          "Functional testing",
-          "Persiapan rilis",
+          "Alur produk & scoping",
+          "Delivery dengan Claude Code",
+          "Pengujian bersama user",
+          "Pengawalan rilis",
         ],
         aiApplications: [
-          "Integrasi LLM",
-          "Semantic search & embeddings",
-          "Retrieval-augmented generation (RAG)",
-          "Prompt design",
-          "Tool calling",
-          "Guardrails",
+          "RAG & semantic search",
+          "Tool calling & guardrails",
           "Human handoff",
-          "Voice agents",
+          "Voice agents (LiveKit)",
           "Mastra",
           "Gemini",
           "OpenRouter",
           "OpenAI Whisper",
-          "LiveKit",
         ],
         webMobile: [
-          "JavaScript (ES6+)",
           "TypeScript",
-          "HTML5",
-          "CSS3",
           "React",
           "Next.js",
           "Tailwind CSS",
           "Vite",
-          "React Native",
-          "Expo",
-          "Responsive design",
-          "Over-the-air updates",
+          "React Native (Expo)",
+          "OTA updates",
         ],
         backendData: [
+          "Go",
+          "Gin",
+          "SQLite",
           "Node.js",
           "Hono",
           "Express",
-          "NestJS",
-          "REST APIs",
-          "Webhooks",
-          "Socket.IO",
-          "BullMQ",
           "PostgreSQL",
           "Drizzle ORM",
-          "Prisma",
-          "Redis",
-          "Supabase",
-          "JWT",
-          "OAuth 2.0",
-          "Role-based access control",
+          "Redis & BullMQ",
+          "RBAC & OAuth 2.0",
         ],
         deploymentTesting: [
           "Docker",
           "Coolify",
           "Cloudflare",
-          "Vercel",
           "GitHub Actions",
-          "Git",
           "Vitest",
-          "Playwright",
-          "Pembuatan & eksekusi tes berbantuan AI",
+          "Playwright E2E",
         ],
-        design: ["Dasar UI/UX", "Figma", "Adobe Photoshop", "Adobe Illustrator"],
+        design: ["Sistem UI/UX", "Figma"],
       },
     },
     education: {
@@ -964,9 +986,9 @@ export const COPY: Record<Locale, PortfolioCopy> = {
     },
     experience: {
       heading: "Pengalaman Kerja",
-      subheading: "Sistem production yang saya bangun dan rawat di ranah web, mobile, AI, hingga IT support.",
+      subheading: "Sistem production yang saya bangun dan rawat di ranah web, mobile, AI, dan infrastruktur.",
       showFewer: "Tampilkan lebih sedikit",
-      showAll: (count) => `Lihat semua ${count} poin`,
+      showAllProjects: (count) => `Lihat semua ${count} proyek`,
       items: [
         {
           id: "pt-unicorn",
@@ -975,25 +997,50 @@ export const COPY: Record<Locale, PortfolioCopy> = {
           location: "Ubud, Bali, Indonesia",
           period: "Jun 2026 – Sekarang",
           type: "Full-time",
-          responsibilities: [
-            "Membangun aplikasi web, mobile, dan AI untuk operasional harian, berkoordinasi langsung dengan staf dan manajer untuk menyusun alur fitur, pengujian, rilis, serta perbaikan lanjutan.",
-            "Channelflow: Menyusun alur messaging dan booking bersama staf dan manajer, menguji langsung ke user, lalu menindaklanjuti masukannya. Mengembangkan inbox lintas WhatsApp, Instagram, email, dan TikTok yang menangani sekitar 17.700 pesan dan 3.500 booking per bulan.",
-            "Membangun fitur AI messaging dan booking memakai semantic search, knowledge-base retrieval (RAG), serta handoff ke staf. AI agent ini menghasilkan rata-rata 400 balasan per hari.",
-            "Menambahkan transkripsi voice note WhatsApp dan role-based permissions, serta menangani message queue, retry, crash handoff, dan pembacaan foto.",
-            "Mengembangkan aplikasi booking Android berbasis Expo dengan tampilan day, list, dan month, memperbaiki analitik, serta menambahkan over-the-air updates.",
-            "Membangun voice booking agent dari nol, merancang alur percakapan dan menguji panggilan langsung. Pilot ini bisa mengecek ketersediaan, menjalankan tool booking, dan mengonfirmasi detail ke penelepon sebelum menyimpan reservasi.",
-            "PeopleOS: Mengembangkan fitur web dan mobile untuk platform HR yang dipakai 154 karyawan, mencakup rekrutmen, training, jadwal shift, absensi GPS, pengajuan cuti, alur approval dua tahap, dan ekspor leave tracker.",
-            "Membangun fitur pembuatan wawancara AI dan perbaikan integrasi, termasuk kontrol bagi tim untuk meninjau skrip pewawancara.",
-            "Unicorn CMS: Membangun drag-and-drop page builder dari konsep awal dengan 20+ komponen, layout terpisah per perangkat, dan riwayat versi.",
-            "Menambahkan fitur impor website, publikasi ke domain brand, pengaturan SEO, dan tracking, lengkap dengan pengujian end-to-end memakai Playwright.",
+          responsibilities: [],
+          projects: [
+            {
+              name: "The Nerve Systems",
+              demoUrl: "/demos/nerve-systems",
+              points: [
+                "Membangun portal monitoring ringan (single binary Go, SQLite, React) tanpa stack observability berat.",
+                "Merancang service map interaktif untuk server, aplikasi, domain, AI agent, dan outlet POS secara real-time.",
+                "Menambahkan pelacakan saldo kredit vendor AI serta alert WhatsApp terkelompok lewat Fonnte.",
+              ],
+            },
+            {
+              name: "Channelflow",
+              demoUrl: "/demos/channelflow",
+              points: [
+                "Mengembangkan inbox omnichannel (WhatsApp, IG, email, TikTok) dengan ~17.700 pesan & 3.500 booking/bulan.",
+                "Membangun balasan AI berbasis RAG (~400 draf/hari), handoff staf, transkripsi voice note, dan queue retry.",
+                "Mengembangkan aplikasi booking Android (Expo, OTA update) serta pilot voice booking agent dengan LiveKit.",
+              ],
+            },
+            {
+              name: "PeopleOS",
+              demoUrl: "/demos/peopleos",
+              points: [
+                "Mengembangkan fitur HR web & Expo mobile untuk 154 karyawan: absensi GPS, cuti, dan approval dua tahap.",
+                "Membangun kontrol pembuatan wawancara AI untuk meninjau skrip pewawancara dan perbaikan integrasi.",
+              ],
+            },
+            {
+              name: "Unicorn CMS",
+              demoUrl: "/demos/unicorn-cms",
+              points: [
+                "Membangun drag-and-drop page builder multi-brand dari nol dengan 20+ komponen dan layout per perangkat.",
+                "Menambahkan impor situs, publikasi domain brand, pengaturan SEO, serta pengujian E2E Playwright.",
+              ],
+            },
           ],
           skills: [
+            "Go",
+            "SQLite",
             "Next.js",
             "Hono",
             "Mastra",
-            "BullMQ",
             "PostgreSQL",
-            "Drizzle",
             "React Native (Expo)",
             "LiveKit",
             "Playwright",
@@ -1096,8 +1143,8 @@ export const COPY: Record<Locale, PortfolioCopy> = {
     projects: {
       heading: "Proyek Pilihan",
       subheading: "Produk yang sudah rilis dan prototipe interaktif yang bisa langsung dicoba di browser.",
+      moreProjectsHeading: "Proyek Lainnya",
       defaultLabel: "Proyek pribadi",
-      teamProjectLabel: "Proyek Tim, PT Unicorn",
       showLess: "Tampilkan lebih sedikit",
       readFullOverview: "Baca selengkapnya",
       interactiveDemo: "Demo Interaktif",
@@ -1109,43 +1156,54 @@ export const COPY: Record<Locale, PortfolioCopy> = {
       viewSourceAria: (title) => `Lihat kode sumber ${title} di GitHub`,
       items: [
         {
+          id: "nerve-systems",
+          title: "The Nerve Systems: Portal Monitoring & Service Map",
+          description:
+            "Portal monitoring single-binary Go dan SQLite sebagai pengganti stack observability berat. Memantau server, aplikasi, domain, AI agent, dan outlet POS lewat service map interaktif, pelacakan kredit vendor AI, serta alert WhatsApp.",
+          image: "/images/projects/nerve-systems.webp",
+          demoUrl: "/demos/nerve-systems",
+          stack: ["Go", "SQLite", "React", "TypeScript", "Playwright"],
+          featured: true,
+          label: "PT Unicorn",
+        },
+        {
           id: "channelflow",
           title: "Channelflow: Omnichannel AI Agent",
           description:
-            "Mengembangkan inbox lintas WhatsApp, Instagram, email, dan TikTok yang memproses sekitar 17.700 pesan dan 3.500 booking per bulan. Membangun balasan AI dan alur booking dengan semantic search, RAG, serta handoff ke staf (rata-rata ~400 balasan AI/hari), ditambah transkripsi voice note WhatsApp, RBAC, message queue, retry, dan pembacaan foto. Turut mengembangkan aplikasi Android booking berbasis Expo dengan tampilan day/list/month dan OTA update, serta pilot voice booking agent yang mengecek ketersediaan dan mengonfirmasi reservasi lewat telepon.",
+            "Inbox omnichannel (WhatsApp, IG, email, TikTok) yang memproses ~17.700 pesan dan 3.500 booking/bulan. Dilengkapi balasan AI berbasis RAG (~400 draf/hari) dengan handoff staf, aplikasi Android Expo, dan pilot voice booking agent LiveKit.",
           image: "/images/projects/channelflow.webp",
           demoUrl: "/demos/channelflow",
           stack: ["Next.js", "Hono", "Mastra", "BullMQ", "PostgreSQL", "Drizzle", "Expo", "LiveKit"],
           featured: true,
-          label: "Proyek Tim, PT Unicorn",
+          label: "PT Unicorn",
         },
         {
           id: "peopleos",
           title: "PeopleOS: Platform Operasional HR",
           description:
-            "Mengembangkan fitur web dan mobile untuk platform HR internal yang dipakai 154 karyawan dalam rekrutmen, training, penjadwalan, absensi GPS, dan cuti. Mencakup pengajuan cuti, alur approval dua tahap, ekspor leave tracker, serta fitur pembuatan wawancara AI dengan kontrol peninjauan skrip pewawancara.",
+            "Platform HR web dan mobile Expo untuk 154 karyawan: rekrutmen, jadwal shift, absensi GPS, approval cuti dua tahap, serta kontrol peninjauan skrip wawancara AI.",
           image: "/images/projects/peopleos.webp",
           demoUrl: "/demos/peopleos",
           stack: ["React", "Express", "PostgreSQL", "Drizzle", "React Native (Expo)"],
           featured: true,
-          label: "Proyek Tim, PT Unicorn",
+          label: "PT Unicorn",
         },
         {
           id: "unicorn-cms",
           title: "Unicorn CMS: Website Builder Multi-brand",
           description:
-            "Membangun drag-and-drop page builder dari konsep awal dengan 20+ komponen, layout terpisah per perangkat, dan riwayat versi. Dilengkapi impor website, publikasi domain brand, pengaturan SEO, dan tracking yang diverifikasi lewat tes end-to-end Playwright.",
+            "Page builder drag-and-drop dengan 20+ komponen, layout per perangkat, riwayat versi, impor website, publikasi domain brand, dan pengujian end-to-end Playwright.",
           image: "/images/projects/unicorn-cms.webp",
           demoUrl: "/demos/unicorn-cms",
           stack: ["Next.js", "Hono", "PostgreSQL", "Drizzle", "Tiptap", "Playwright"],
           featured: true,
-          label: "Proyek Tim, PT Unicorn",
+          label: "PT Unicorn",
         },
         {
           id: "portfolio-ai",
           title: "Portfolio dengan Asisten AI",
           description:
-            "Membangun asisten AI dua bahasa (Inggris dan Indonesia) yang menjawab pertanyaan berdasarkan data resume saya. Waktu balas turun dari sekitar 49 detik menjadi 2 detik dengan hanya mengindeks ulang resume saat ada perubahan. Memperbaiki animasi CSS fade-in yang menahan LCP sehingga skor PageSpeed mobile naik dari 90 ke 98 dan LCP turun dari 1.536 ms ke 508 ms.",
+            "Asisten AI dua bahasa berbasis resume dengan semantic indexing (waktu balas turun dari ~49 detik ke ~2 detik). Optimasi rendering menaikkan PageSpeed mobile dari 90 ke 98 (LCP 508 ms).",
           image: "/images/projects/portfolio-ai.webp",
           liveUrl: "https://rizky-portfolio.pages.dev",
           githubUrl: "https://github.com/rizky-rahmad/portfolio-v2",
@@ -1161,7 +1219,7 @@ export const COPY: Record<Locale, PortfolioCopy> = {
           liveUrl: "https://apply-mate-ai-nine.vercel.app",
           githubUrl: "https://github.com/rizky-rahmad/ApplyMateAi",
           stack: ["Next.js", "TypeScript", "Gemini", "Tailwind CSS"],
-          featured: true,
+          featured: false,
         },
         {
           id: "barakah-qurban",
@@ -1172,7 +1230,7 @@ export const COPY: Record<Locale, PortfolioCopy> = {
           liveUrl: "https://barakah-qurban.vercel.app",
           githubUrl: "https://github.com/rizky-rahmad/barakah-qurban",
           stack: ["Next.js", "React 19", "TypeScript", "Tailwind CSS v4", "Radix UI"],
-          featured: true,
+          featured: false,
         },
         {
           id: "sikemas",
@@ -1190,7 +1248,7 @@ export const COPY: Record<Locale, PortfolioCopy> = {
             "JWT",
             "Google OAuth 2.0",
           ],
-          featured: true,
+          featured: false,
         },
         {
           id: "attendance",
@@ -1199,7 +1257,7 @@ export const COPY: Record<Locale, PortfolioCopy> = {
             "Membangun sistem absensi pegawai untuk BPSDM Aceh dengan role-based access, batas satu kali check-in per hari, serta rekap laporan harian dan bulanan.",
           image: "/images/projects/attendance.webp",
           stack: ["React (Vite)", "Bootstrap 5", "Node.js", "Express", "PostgreSQL", "JWT"],
-          featured: true,
+          featured: false,
         },
       ],
     },
@@ -1278,6 +1336,15 @@ export const COPY: Record<Locale, PortfolioCopy> = {
       footerTop: "Atas",
       backToTopAria: "Kembali ke atas",
       sectionsAria: (title) => `Bagian ${title}`,
+      nerveSystems: {
+        indexDescription: "Service map interaktif, panel problems melayang, dan pelacak kredit vendor AI.",
+        shellDescription: "Mock portal monitoring single-binary dengan service map interaktif, panel problems, dan kredit vendor.",
+        tries: ["Service map", "Panel problems", "Kredit vendor"],
+        tabs: {
+          map: "Service Map",
+          credits: "Credits",
+        },
+      },
       channelflow: {
         description: "Inbox AI omnichannel, alur booking, board staf mobile, dan voice agent live.",
         tries: ["AI inbox", "Booking", "Mobile board", "Voice"],

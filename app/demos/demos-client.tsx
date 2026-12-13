@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, ExternalLink, MessagesSquare, Users, LayoutTemplate, Sparkles, MoonStar, ClipboardList } from "lucide-react"
+import { ArrowLeft, ArrowRight, ExternalLink, Activity, MessagesSquare, Users, LayoutTemplate, Sparkles, MoonStar, ClipboardList } from "lucide-react"
 import { Navbar } from "@/components/portfolio/navbar"
 import { Footer } from "@/components/portfolio/footer"
 import { useLanguage } from "@/components/language-provider"
@@ -10,6 +10,13 @@ export function DemosPageClient() {
   const { t } = useLanguage()
 
   const demos = [
+    {
+      slug: "nerve-systems",
+      icon: Activity,
+      title: "The Nerve Systems",
+      description: t.demos.nerveSystems.indexDescription,
+      tries: t.demos.nerveSystems.tries,
+    },
     {
       slug: "channelflow",
       icon: MessagesSquare,
@@ -77,7 +84,7 @@ export function DemosPageClient() {
           <h2 id="prototypes-heading" className="text-lg sm:text-2xl font-bold text-foreground text-balance">
             {t.demos.prototypesHeading}
           </h2>
-          <div className="mt-3 sm:mt-4 grid gap-4 md:grid-cols-3">
+          <div className="mt-3 sm:mt-4 grid gap-4 md:grid-cols-2">
             {demos.map((demo) => (
               <Link
                 key={demo.slug}
