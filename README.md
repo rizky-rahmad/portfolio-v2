@@ -25,8 +25,9 @@ all running in the browser. Next.js on Cloudflare Pages.
 ## Try it
 
 - **Live site:** [rizky-portfolio.pages.dev](https://rizky-portfolio.pages.dev/)
-- **Interactive demos:** [/demos](https://rizky-portfolio.pages.dev/demos) — inbox,
-  booking, HR flows, CMS playground, and a live voice call with the agent.
+- **Interactive demos:** [/demos](https://rizky-portfolio.pages.dev/demos) — service
+  monitoring map & vendor credits, omnichannel AI inbox, booking, HR flows, CMS
+  playground, and a live voice call with the agent.
 - **Locally:** `npm run dev`, then `npm run demo:audit` checks every demo with
   Playwright and fails on console errors or broken flows.
 
@@ -66,10 +67,10 @@ production code stays private, but the interactions are the real ones. They are
 covered by a Playwright audit (`npm run demo:audit`, needs `npm run dev` on
 :3000) that fails on console errors or broken flows.
 
-| Channelflow — AI inbox | PeopleOS — HR overview | Unicorn CMS — page builder |
-|---|---|---|
-| ![Channelflow AI inbox: agent draft awaiting staff approval](docs/demos-channelflow.jpg) | ![PeopleOS HR overview dashboard with headcount charts](docs/demos-peopleos.jpg) | ![Unicorn CMS visual editor canvas with add palette](docs/demos-unicorn-cms.jpg) |
-| Approve an AI draft, watch a sensitive chat hand off to a human. | Two-step leave approvals, shift schedule with GPS clock-in, hiring pipeline. | Click to add blocks, drag to reorder, switch devices, undo anything. |
+| The Nerve Systems — service map | Channelflow — AI inbox | PeopleOS — HR overview | Unicorn CMS — page builder |
+|---|---|---|---|
+| ![The Nerve Systems interactive service topology map and problems panel](docs/demos-nerve-systems.jpg) | ![Channelflow AI inbox: agent draft awaiting staff approval](docs/demos-channelflow.jpg) | ![PeopleOS HR overview dashboard with headcount charts](docs/demos-peopleos.jpg) | ![Unicorn CMS visual editor canvas with add palette](docs/demos-unicorn-cms.jpg) |
+| Inspect live topology, simulate outages, and manage AI vendor credits. | Approve an AI draft, watch a sensitive chat hand off to a human. | Two-step leave approvals, shift schedule with GPS clock-in, hiring pipeline. | Click to add blocks, drag to reorder, switch devices, undo anything. |
 
 The one exception is the Voice tab: a live call with a general business
 concierge agent over Gemini Live with real-time streaming transcripts and tuned

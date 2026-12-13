@@ -120,6 +120,7 @@ fictional data — no backend, no DB, no production code**. Fictional names
 
 | Route | Source in `/Users/rizky/works/` | What it mocks |
 |---|---|---|
+| `/demos/nerve-systems` | `control-room` (The Nerve Systems) | Interactive SVG service topology map (pan/zoom/drag, path-lock, Problems panel, Simulate outage, Ink dark/light) + AI vendor credit tracker with budget modal |
 | `/demos/channelflow` | `channelflow` (web inbox + booking + MobileApps) | AI Inbox (draft approve, human handoff), booking wizard with peak-hour dialog, staff mobile board (List/Day/Month) |
 | `/demos/peopleos` | `PeopleAndCultureApps` | HR overview dashboard, approvals inbox (2-step leave flow), schedule + GPS clock-in ledger, hiring candidates with stage drawer |
 | `/demos/unicorn-cms` | `unicorn-cms/docs/plan-overview.html` | The `#pg` editor playground only (click-add, drag reorder, per-device order, undo/redo) — not the admin |
@@ -129,7 +130,7 @@ Conventions that keep the mocks faithful and the homepage safe:
 - **Verbatim copy.** Labels, toasts, and empty states are copied word-for-word
   from the production source, not paraphrased. When the replica drifts from the
   original, port the original component/token instead of approximating.
-- **Scoped CSS per demo** (`.bk-`, `.pos-`, `.ucms-`/`.pg-`) so demo styles can
+- **Scoped CSS per demo** (`.ns-`, `.bk-`, `.pos-`, `.ucms-`/`.pg-`) so demo styles can
   never leak into the homepage. Exact brand tokens live in the demo CSS files.
 - **Per-route fonts** via `next/font` CSS variables (`--font-demo-mono`,
   `--font-demo-mont`) scoped to the demo `<main>`, never global.
