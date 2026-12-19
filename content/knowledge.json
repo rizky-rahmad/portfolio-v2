@@ -2,12 +2,12 @@
   {
     "id": "profile",
     "title": "Profile",
-    "text": "Rahmad Rizki\nTarget roles: Full Stack Developer, Software Engineer, Forward Deployed Engineer. Official current position: Full Stack Developer at PT Unicorn.\nFull Stack Developer building web, mobile, and AI applications for business workflows. Works with users and stakeholders to define product flows, guide AI-assisted implementation with Claude Code, test solutions, and support releases. Experience includes messaging, booking, HR workflows, and website building. Interested in full-time and international remote opportunities, including forward deployed engineering."
+    "text": "Rahmad Rizki\nTarget roles: Forward Deployed Engineer, Full Stack Engineer, Software Engineer. Official current position: Full Stack Developer at PT Unicorn.\nForward Deployed & Full Stack Engineer building web, mobile, AI, and internal monitoring applications for business operations. Works directly with staff and managers to define product flows, ship with AI coding tools (Claude Code, Antigravity, Codex, OpenCode), test solutions, and support releases. Experience includes messaging, booking, HR workflows, and website building. Based in Ubud, Bali, Indonesia (UTC+8). Open to full-time and international remote opportunities."
   },
   {
     "id": "skills",
     "title": "Skills",
-    "text": "Product Delivery: Requirements clarification, user flows, AI-assisted development with Claude Code, functional testing, release preparation\nAI Applications: LLM integration, semantic search and embeddings, retrieval-augmented generation (RAG), prompt design, tool calling, guardrails, human handoff, voice agents, Mastra, Gemini, OpenRouter, OpenAI Whisper, LiveKit\nWeb & Mobile: JavaScript (ES6+), TypeScript, HTML5, CSS3, React, Next.js, Tailwind CSS, Vite, React Native, Expo, responsive design, over-the-air updates\nBack-End & Data: Go, SQLite, Node.js, Hono, Express, NestJS, REST APIs, webhooks, Socket.IO, BullMQ, PostgreSQL, Drizzle ORM, Prisma, Redis, Supabase, JWT, OAuth 2.0, role-based access control\nDeployment & Testing: Docker, Coolify, Cloudflare, Vercel, GitHub Actions, Git, Vitest, Playwright, AI-assisted test creation and execution\nDesign: UI/UX fundamentals, Figma, Adobe Photoshop, Adobe Illustrator"
+    "text": "Product Delivery: Requirements clarification, user flows, AI-assisted development (Claude Code, Antigravity, Codex, OpenCode), functional testing, release preparation\nAI Applications: LLM integration, semantic search and embeddings, retrieval-augmented generation (RAG), prompt design, tool calling, guardrails, human handoff, voice agents, Mastra, Gemini, OpenRouter, OpenAI Whisper, LiveKit\nWeb & Mobile: JavaScript (ES6+), TypeScript, HTML5, CSS3, React, Next.js, Tailwind CSS, Vite, React Native, Expo, responsive design, over-the-air updates\nBack-End & Data: Go, SQLite, Node.js, Hono, Express, NestJS, REST APIs, webhooks, Socket.IO, BullMQ, PostgreSQL, Drizzle ORM, Prisma, Redis, Supabase, JWT, OAuth 2.0, role-based access control\nDeployment & Testing: Docker, Coolify, Cloudflare, Vercel, GitHub Actions, Git, Vitest, Playwright, AI-assisted test creation and execution\nDesign: UI/UX fundamentals, Figma, Adobe Photoshop, Adobe Illustrator"
   },
   {
     "id": "pt-unicorn-overview",
@@ -17,17 +17,17 @@
   {
     "id": "the-nerve-systems",
     "title": "The Nerve Systems",
-    "text": "The Nerve Systems | Infrastructure & service monitoring portal\nStack: Go (Gin), SQLite (sqlc, goose), React, TypeScript, Playwright\nBuilt a lightweight single-binary internal monitoring portal replacing heavy Prometheus/Grafana/Loki stacks.\nTracks servers (via Coolify and Sentinel SSH metrics), apps, containers, domains, AI agents, third-party vendors, and POS outlets on an interactive service map with a floating Problems panel.\nIncludes AI and vendor credit balance tracking (OpenRouter, OpenAI, Cartesia, Alibaba Cloud, Fonnte), encrypted credential storage (AES-256-GCM), and grouped WhatsApp alerting via Fonnte."
+    "text": "The Nerve Systems | Infrastructure & service monitoring portal\nStack: Go (Gin), SQLite (sqlc, goose), React, TypeScript, Playwright\nBuilt a lightweight single-binary internal monitoring portal.\nTracks servers (via Coolify and Sentinel SSH metrics), apps, containers, domains, AI agents, third-party vendors, and POS outlets on a mobile-ready interactive service map with atomic layout, live status pulses, and unified infrastructure settings.\nIncludes AI and vendor credit balance tracking (OpenRouter, OpenAI, Cartesia, Alibaba Cloud, Fonnte), encrypted credential storage (AES-256-GCM), and one-shot WhatsApp alerts via Fonnte with recovery notices."
   },
   {
     "id": "channelflow",
     "title": "Channelflow",
-    "text": "Channelflow | Guest messaging and AI booking\nStack: Next.js, Hono, Mastra, BullMQ, PostgreSQL, Drizzle, Expo, LiveKit\nWorked with staff and managers to define messaging and booking flows, test features with users, and follow up on feedback. Extended an existing inbox across WhatsApp, Instagram, email, and TikTok. The platform handles approximately 17,700 messages and 3,500 bookings per month.\nDeveloped AI messaging and booking features using semantic search, knowledge-base retrieval (RAG), and staff handoff. The AI agent generates an average of about 400 replies per day.\nAdded WhatsApp voice-note transcription and role-based permissions and worked on message queues, retries, crash handoff, and photo understanding.\nExtended an existing Expo Android booking app supporting day, list, and month views, improved analytics and added over-the-air updates.\nBuilt a voice booking agent from the initial concept, defining conversation flows and testing calls. The pilot includes availability checks, booking tools, and caller confirmation before saving a reservation."
+    "text": "Channelflow | Guest messaging and AI booking\nStack: Next.js, Hono, Mastra, BullMQ, PostgreSQL, Drizzle, Expo, LiveKit\nWorked with staff and managers to define messaging and booking flows, test features with users, and follow up on feedback. Extended an existing inbox across WhatsApp, Instagram, email, and TikTok. The platform handles approximately 17,700 messages and 3,500 bookings per month.\nDeveloped AI messaging and booking features using semantic search, knowledge-base retrieval (RAG) with dynamic prompt routing, and staff handoff. The AI agent generates an average of about 400 replies per day.\nAdded Google Reviews and Instagram Comments automation (replacing n8n), multi-brand AI email replies, WhatsApp voice-note transcription, role-based permissions, message queues, retries, and photo understanding.\nExtended an existing Expo Android booking app supporting day, list, and month views, improved analytics, and added over-the-air updates.\nBuilt a LiveKit voice booking agent with availability checks, booking tools, and caller confirmation before saving a reservation."
   },
   {
     "id": "peopleos",
     "title": "PeopleOS",
-    "text": "PeopleOS | HR platform\nStack: React, Express, PostgreSQL, Drizzle, React Native (Expo)\nDeveloped web and mobile features for a platform used by 154 employees for hiring, training, scheduling, GPS clock-in, and leave. Work includes leave requests, approval flows, and leave-tracker exports.\nDeveloped AI interview authoring features and integration fixes, including controls for reviewing the interviewer’s script."
+    "text": "PeopleOS | HR platform\nStack: React, Express, PostgreSQL, Drizzle, React Native (Expo)\nDeveloped web and mobile features for a platform used by 154 employees for hiring, scheduling, GPS clock-in, leave, and unified approvals.\nIntegrated real-time purchase approvals via webhook with shared chat, leave balance tracking, and partial-credit hiring checklists.\nDeveloped AI interview authoring features and integration fixes, including controls for reviewing the interviewer’s script."
   },
   {
     "id": "unicorn-cms",
@@ -72,7 +72,7 @@
   {
     "id": "certifications",
     "title": "Certifications",
-    "text": "Microsoft Certified: Azure AI Fundamentals\nDicoding Indonesia | Memulai Pemrograman dengan Python | Jun 2026 - Jun 2029"
+    "text": "Microsoft Certified: Azure AI Fundamentals"
   },
   {
     "id": "languages",
@@ -82,7 +82,7 @@
   {
     "id": "contact",
     "title": "Contact",
-    "text": "+62 823 6543 4655 | rizky.business7@gmail.com | Ubud, Bali, Indonesia\nrizky-portfolio.pages.dev | github.com/rizky-rahmad | linkedin.com/in/rahmad-rizki/"
+    "text": "+62 823 6543 4655 | rizky.business7@gmail.com | Ubud, Bali, Indonesia (UTC+8)\nrizky-portfolio.pages.dev | github.com/rizky-rahmad | linkedin.com/in/rahmad-rizki/"
   },
   {
     "id": "barakah-qurban",

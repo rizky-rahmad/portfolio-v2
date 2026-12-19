@@ -180,7 +180,7 @@ export function ChatbotWidget() {
                       title={t.chatbot.clearAria}
                       className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-primary-foreground/15 active:scale-95"
                     >
-                      <Trash2 className="h-[18px] w-[18px]" aria-hidden="true" />
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
                   )}
                   <button
@@ -298,12 +298,10 @@ export function ChatbotWidget() {
       {/* Floating Button — hidden while sheet is open; icon-only on mobile /demos/* */}
       {!isOpen && (
         <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
-          <m.button
+          <button
             type="button"
             onClick={() => setIsOpen(true)}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            className="flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-4 text-primary-foreground transition-colors hover:bg-primary/90 active:scale-95"
+            className="flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-4 text-primary-foreground transition-colors hover:bg-primary/90 active:scale-[0.98]"
             aria-label={t.chatbot.openAria}
           >
             <MessageCircleQuestion className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -314,7 +312,7 @@ export function ChatbotWidget() {
             >
               {t.chatbot.fabLabel}
             </span>
-          </m.button>
+          </button>
         </div>
       )}
     </>

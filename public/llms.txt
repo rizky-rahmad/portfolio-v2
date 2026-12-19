@@ -1,7 +1,7 @@
-# Rahmad Rizki — Full Stack, Software & Forward Deployed Engineer
+# Rahmad Rizki — Forward Deployed & Full Stack Engineer
 
-> Portfolio of Rahmad Rizki, a Full Stack Developer at PT Unicorn based in Ubud, Bali,
-> Indonesia. He builds web, mobile, AI, and internal infrastructure monitoring systems
+> Portfolio of Rahmad Rizki, a Forward Deployed & Full Stack Engineer at PT Unicorn based in Ubud, Bali,
+> Indonesia (UTC+8). He builds web, mobile, AI, and internal infrastructure monitoring systems
 > using Go, SQLite, TypeScript, Next.js, Hono, React Native (Expo), and PostgreSQL.
 > The site hosts live interactive browser demos with fictional data at /demos.
 
@@ -17,11 +17,10 @@
 
 ## Featured Projects & Interactive Demos
 
-- [The Nerve Systems](https://rizky-portfolio.pages.dev/demos/nerve-systems): single-binary Go + SQLite infrastructure monitoring portal with interactive service topology map, problems panel, AI vendor credit tracking, and WhatsApp alerts via Fonnte.
-- [Channelflow](https://rizky-portfolio.pages.dev/demos/channelflow): omnichannel AI inbox (WhatsApp, IG, email, TikTok) handling ~17,700 messages and 3,500 bookings/month, ~400 RAG AI drafts/day, Expo Android booking app, and LiveKit voice booking agent pilot.
-- [PeopleOS](https://rizky-portfolio.pages.dev/demos/peopleos): web and Expo mobile HR platform for 154 employees covering hiring, scheduling, GPS clock-in, two-step leave approvals, and AI interview authoring.
+- [The Nerve Systems](https://rizky-portfolio.pages.dev/demos/nerve-systems): single-binary Go + SQLite infrastructure monitoring portal with mobile-ready service topology map, unified settings, AI vendor credit tracking, and one-shot WhatsApp alerts via Fonnte with recovery notices.
+- [Channelflow](https://rizky-portfolio.pages.dev/demos/channelflow): omnichannel AI inbox (WhatsApp, IG, email, TikTok) handling ~17,700 messages and 3,500 bookings/month, RAG replies (~400 drafts/day) with dynamic routing and staff handoff, Google Reviews and IG Comments automation, multi-brand AI email, Expo Android app, and LiveKit voice booking agent.
+- [PeopleOS](https://rizky-portfolio.pages.dev/demos/peopleos): web and Expo mobile HR platform for 154 employees covering hiring checklists, scheduling, GPS clock-in, unified approvals (leave, shift swaps, webhook purchase requests with shared chat), and AI interview authoring.
 - [Unicorn CMS](https://rizky-portfolio.pages.dev/demos/unicorn-cms): multi-brand drag-and-drop page builder with 20+ components, per-device layouts, custom-domain publishing, and Playwright E2E checks.
-- [Portfolio with AI Assistant](https://rizky-portfolio.pages.dev): bilingual Gemini-powered resume assistant with semantic indexing (~2s replies) and mobile PageSpeed 98 (LCP 508 ms).
 - [ApplyMate AI](https://apply-mate-ai-nine.vercel.app): resume-to-job match analysis and tailored cover letter generator.
 - [SIKEMAS](https://sikemasbpsdm.web.id): complaint management platform for BPSDM Aceh with ticket tracking, RBAC, audit logs, and analytics.
 

@@ -42,7 +42,7 @@ function LanguageToggle({
             onClick={() => onSelect(code)}
             aria-pressed={active}
             className={cn(
-              "inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-xs font-semibold uppercase tracking-wide transition-colors cursor-pointer",
+              "inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-xs font-semibold uppercase transition-colors cursor-pointer",
               active
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"
@@ -152,7 +152,7 @@ export function Navbar() {
         <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 sm:h-20 items-center justify-between gap-2">
             {/* Logo */}
-            <m.a
+            <a
               href="#"
               onClick={(e) => {
                 e.preventDefault()
@@ -163,17 +163,15 @@ export function Navbar() {
                   window.scrollTo({ top: 0, behavior: "smooth" })
                 }
               }}
-              className="group flex min-h-11 items-center gap-2.5 whitespace-nowrap"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+              className="group flex min-h-11 items-center gap-2.5 whitespace-nowrap active:scale-[0.98] transition-transform"
             >
               <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-primary/20 bg-primary/10">
-                <span className="text-lg sm:text-xl font-bold text-primary">R</span>
+                <span className="text-lg sm:text-xl font-semibold text-primary">R</span>
               </div>
               <span className="text-base sm:text-lg font-semibold text-foreground">
                 Rizky<span className="text-primary">.</span>
               </span>
-            </m.a>
+            </a>
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-1">
@@ -242,6 +240,7 @@ export function Navbar() {
             </div>
           </div>
         </nav>
+        {!isMobileMenuOpen && <div className="scroll-progress" aria-hidden="true" />}
       </m.header>
 
       {/* Mobile / Tablet Menu Drawer */}
@@ -257,7 +256,7 @@ export function Navbar() {
             {/* Close button bar aligned with fixed header */}
             <div className="fixed top-0 left-0 right-0 z-10 flex h-16 items-center justify-between border-b border-border bg-background px-4 sm:h-20 sm:px-6">
               <span className="flex items-center gap-2.5 text-base font-semibold text-foreground">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-lg font-bold text-primary">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-lg font-semibold text-primary">
                   R
                 </span>
                 Rizky<span className="text-primary">.</span>

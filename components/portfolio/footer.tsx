@@ -81,9 +81,9 @@ export function Footer() {
                   className="inline-flex min-h-10 items-center gap-2 group"
                 >
                   <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:bg-primary/20 transition-colors">
-                    <span className="text-primary font-bold text-base sm:text-xl">R</span>
+                    <span className="text-primary font-semibold text-base sm:text-xl">R</span>
                   </div>
-                  <span className="text-foreground font-bold text-base sm:text-xl">Rahmad Rizki</span>
+                  <span className="text-foreground font-semibold text-base sm:text-xl">Rahmad Rizki</span>
                 </a>
 
                 {/* Mobile inline Social Links (next to logo to save vertical space) */}

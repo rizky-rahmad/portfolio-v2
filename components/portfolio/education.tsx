@@ -1,24 +1,19 @@
 "use client"
 
-import { m } from "framer-motion"
-import { useInView } from "framer-motion"
-import { useRef } from "react"
 import { GraduationCap, Calendar, MapPin, Award, Lightbulb } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 
 export function Education() {
   const { t } = useLanguage()
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-80px" })
   const education = t.education.items
   const hackathons = t.education.hackathons
 
   return (
     <section id="education" className="py-16 sm:py-28 relative bg-secondary/20">
-      <div ref={ref} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground text-balance">
             {t.education.heading}
           </h2>
           <p className="mt-4 text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto text-pretty">
@@ -29,7 +24,7 @@ export function Education() {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Education Timeline */}
           <div className="lg:col-span-2 space-y-6">
-            <h3 className="flex items-center gap-3 text-xl font-bold text-foreground">
+            <h3 className="flex items-center gap-3 text-xl font-semibold text-foreground">
               <GraduationCap className="w-6 h-6 text-primary" aria-hidden="true" />
               {t.education.educationTitle}
             </h3>
@@ -71,7 +66,7 @@ export function Education() {
                       </span>
                     )}
 
-                    <h4 className="text-lg sm:text-xl font-bold text-foreground">
+                    <h4 className="text-lg sm:text-xl font-semibold text-foreground">
                       {edu.degree}
                     </h4>
                     <p className="text-primary font-medium mt-1">{edu.institution}</p>
@@ -111,7 +106,7 @@ export function Education() {
 
           {/* Hackathons & Languages */}
           <div className="space-y-6">
-            <h3 className="flex items-center gap-3 text-xl font-bold text-foreground">
+            <h3 className="flex items-center gap-3 text-xl font-semibold text-foreground">
               <Lightbulb className="w-6 h-6 text-primary" aria-hidden="true" />
               {t.education.hackathonsTitle}
             </h3>
@@ -126,7 +121,7 @@ export function Education() {
                     <Award className="w-5 h-5 text-primary" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-lg font-bold text-foreground">{hackathon.title}</h4>
+                    <h4 className="text-lg font-semibold text-foreground">{hackathon.title}</h4>
                     <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
                       {hackathon.description}
                     </p>
@@ -145,37 +140,17 @@ export function Education() {
               </div>
             ))}
 
-            {/* Languages (uses transform scaleX, never animates width) */}
+            {/* Languages (clean label rows, no subjective percentage bars) */}
             <div className="bg-card rounded-2xl border border-border p-5 sm:p-6">
-              <h4 className="text-lg font-bold text-foreground mb-4">{t.education.languagesTitle}</h4>
-              <div className="space-y-4">
-                <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-sm font-medium text-foreground">{t.education.languages.english}</span>
-                    <span className="text-sm text-muted-foreground">{t.education.languages.englishLevel}</span>
-                  </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                    <m.div
-                      initial={{ scaleX: 0 }}
-                      animate={isInView ? { scaleX: 0.85 } : { scaleX: 0.85 }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                      className="h-full w-full origin-left bg-primary rounded-full"
-                    />
-                  </div>
+              <h4 className="text-lg font-semibold text-foreground mb-3">{t.education.languagesTitle}</h4>
+              <div className="divide-y divide-border/70">
+                <div className="flex items-center justify-between py-2.5 first:pt-1 last:pb-0">
+                  <span className="text-sm font-medium text-foreground">{t.education.languages.english}</span>
+                  <span className="text-xs sm:text-sm text-muted-foreground">{t.education.languages.englishLevel}</span>
                 </div>
-                <div>
-                  <div className="flex justify-between mb-2">
-                    <span className="text-sm font-medium text-foreground">{t.education.languages.indonesian}</span>
-                    <span className="text-sm text-muted-foreground">{t.education.languages.indonesianLevel}</span>
-                  </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                    <m.div
-                      initial={{ scaleX: 0 }}
-                      animate={isInView ? { scaleX: 1 } : { scaleX: 1 }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                      className="h-full w-full origin-left bg-primary rounded-full"
-                    />
-                  </div>
+                <div className="flex items-center justify-between py-2.5 first:pt-1 last:pb-0">
+                  <span className="text-sm font-medium text-foreground">{t.education.languages.indonesian}</span>
+                  <span className="text-xs sm:text-sm text-muted-foreground">{t.education.languages.indonesianLevel}</span>
                 </div>
               </div>
             </div>

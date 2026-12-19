@@ -21,7 +21,7 @@ export function Experience() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground text-balance">
             {t.experience.heading}
           </h2>
           <p className="mt-4 text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto text-pretty">
@@ -74,7 +74,7 @@ export function Experience() {
                   {/* Card Header (always left-aligned) */}
                   <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-border/60">
                     <div className="min-w-0">
-                      <h3 className="text-xl sm:text-2xl font-bold text-foreground">
+                      <h3 className="text-xl sm:text-2xl font-semibold text-foreground">
                         {exp.title}
                       </h3>
                       <div className="flex items-center gap-2 mt-1">

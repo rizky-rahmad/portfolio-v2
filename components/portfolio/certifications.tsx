@@ -39,7 +39,7 @@ export function Certifications() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground text-balance">
             {t.certifications.heading}
           </h2>
           <p className="mt-4 text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto text-pretty">
@@ -61,7 +61,7 @@ export function Certifications() {
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-3 leading-tight">
+                <h3 className="text-2xl sm:text-3xl font-semibold text-foreground mb-3 leading-tight">
                   {featuredCertification.title}
                 </h3>
 
@@ -126,12 +126,7 @@ export function Certifications() {
 
         {/* Other Training & Webinars Grid */}
         <div>
-          <div className="mb-8 rounded-2xl border border-border bg-card p-5 sm:p-6">
-            <h3 className="font-semibold text-foreground">Memulai Pemrograman dengan Python</h3>
-            <p className="mt-1.5 text-sm text-muted-foreground">{t.certifications.dicodingPeriod}</p>
-          </div>
-
-          <h3 className="text-2xl font-bold text-foreground mb-6">{t.certifications.trainingHeading}</h3>
+          <h3 className="text-2xl font-semibold text-foreground mb-6">{t.certifications.trainingHeading}</h3>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {otherCertifications.map((cert) => (
@@ -157,7 +152,7 @@ export function Certifications() {
                   </button>
                 </div>
                 <div className="flex flex-1 flex-col p-5 w-full">
-                  <h4 className="text-base font-bold text-foreground mb-3">
+                  <h4 className="text-base font-semibold text-foreground mb-3">
                     {cert.title}
                   </h4>
                   <div className="flex items-center justify-between gap-2 mt-auto pt-2 border-t border-border/60">

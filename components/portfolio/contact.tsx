@@ -77,7 +77,7 @@ ${formData.message}`
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-balance">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground text-balance">
             {t.contact.heading}
           </h2>
           <p className="mt-4 text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto text-pretty">
@@ -88,7 +88,7 @@ ${formData.message}`
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Contact Info */}
           <div>
-            <h3 className="text-2xl font-bold text-foreground mb-4">
+            <h3 className="text-2xl font-semibold text-foreground mb-4">
               {t.contact.infoTitle}
             </h3>
             <p className="text-muted-foreground leading-relaxed mb-6">
@@ -102,7 +102,7 @@ ${formData.message}`
                   href={info.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 p-4 rounded-2xl bg-card border border-border transition-colors hover:border-primary/40 group"
+                  className="flex items-center gap-3.5 p-4 rounded-2xl bg-card border border-border transition-[transform,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40 active:scale-[0.99] group"
                 >
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
                     <info.icon className="w-5 h-5 text-primary" aria-hidden="true" />
@@ -128,7 +128,7 @@ ${formData.message}`
           {/* Contact Form */}
           <div>
             <div className="bg-card rounded-2xl border border-border p-5 sm:p-6">
-              <h3 className="text-xl font-bold text-foreground mb-5">
+              <h3 className="text-xl font-semibold text-foreground mb-5">
                 {t.contact.formTitle}
               </h3>
 
@@ -137,7 +137,7 @@ ${formData.message}`
                   <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                     <CheckCircle className="w-7 h-7 text-primary" aria-hidden="true" />
                   </div>
-                  <h4 className="text-xl font-bold text-foreground mb-2">{t.contact.submittedTitle}</h4>
+                  <h4 className="text-xl font-semibold text-foreground mb-2">{t.contact.submittedTitle}</h4>
                   <p className="text-muted-foreground">
                     {t.contact.submittedBody}
                   </p>

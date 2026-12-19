@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext, useContext, useEffect, useState, useCallback, useMemo } from "react"
+import { flushSync } from "react-dom"
 import {
   COPY,
   DEFAULT_LOCALE,
@@ -54,13 +55,34 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   }, [locale])
 
-  const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next)
+  const applyLocaleWithTransition = useCallback((update: () => void) => {
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => void
+    }
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    if (typeof doc.startViewTransition === "function" && !reduceMotion) {
+      doc.startViewTransition(() => {
+        flushSync(update)
+      })
+    } else {
+      update()
+    }
   }, [])
 
+  const setLocale = useCallback(
+    (next: Locale) => {
+      if (next === locale) return
+      applyLocaleWithTransition(() => setLocaleState(next))
+    },
+    [locale, applyLocaleWithTransition]
+  )
+
   const toggleLocale = useCallback(() => {
-    setLocaleState((prev) => (prev === "en" ? "id" : "en"))
-  }, [])
+    applyLocaleWithTransition(() => setLocaleState((prev) => (prev === "en" ? "id" : "en")))
+  }, [applyLocaleWithTransition])
 
   const value = useMemo<LanguageContextValue>(
     () => ({

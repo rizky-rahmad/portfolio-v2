@@ -205,6 +205,48 @@ img {
   will-change: transform, opacity;
 }
 
+/* Scroll progress hairline under Navbar (0 KB JS, compositor-only) */
+@keyframes scroll-progress-scale {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--primary);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+      animation: scroll-progress-scale linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Native View Transition cross-fade for EN/ID switch (160ms ease-out) */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 160ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
   .animate-rise {

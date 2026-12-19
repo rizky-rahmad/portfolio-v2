@@ -43,8 +43,8 @@ test("EN and ID dictionaries have matching item counts and IDs", () => {
     COPY.id.certifications.others.map((i) => i.id)
   );
   assert.deepEqual(
-    COPY.en.projects.items.map((i) => i.id),
-    COPY.id.projects.items.map((i) => i.id)
+    COPY.en.projects.items.map((i) => [i.id, Boolean(i.caseStudy)]),
+    COPY.id.projects.items.map((i) => [i.id, Boolean(i.caseStudy)])
   );
   assert.equal(
     COPY.en.chatbot.starterPrompts.length,

@@ -13,8 +13,8 @@ const inter = Inter({
 
 const SITE_URL = 'https://rizky-portfolio.pages.dev'
 const SITE_NAME = 'Rahmad Rizki'
-const SITE_TITLE = 'Rahmad Rizki | Full Stack Developer | Software Engineer | Forward Deployed Engineer'
-const SITE_DESCRIPTION = 'Full Stack Developer building web, mobile, and AI applications. Interested in Full Stack Developer, Software Engineer, and Forward Deployed Engineer opportunities.'
+const SITE_TITLE = 'Rahmad Rizki | Forward Deployed & Full Stack Engineer'
+const SITE_DESCRIPTION = 'Forward Deployed & Full Stack Engineer building web, mobile, AI, and internal monitoring systems for real business operations.'
 
 const STRUCTURED_DATA = {
   '@context': 'https://schema.org',
@@ -31,7 +31,7 @@ const STRUCTURED_DATA = {
       '@id': `${SITE_URL}/#person`,
       name: SITE_NAME,
       url: `${SITE_URL}/`,
-      jobTitle: 'Full Stack Developer & Software Engineer',
+      jobTitle: 'Forward Deployed & Full Stack Engineer',
     },
   ],
 }
